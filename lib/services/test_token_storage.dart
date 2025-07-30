@@ -9,13 +9,10 @@ class TestTokenStorage {
 
   static void setToken(String? token) {
     _globalTestToken = token;
-    print(
-        'DEBUG TestTokenStorage: Token set to: ${token?.substring(0, 20) ?? 'null'}...');
   }
 
   static void clearToken() {
     _globalTestToken = null;
-    print('DEBUG TestTokenStorage: Token cleared');
   }
 
   static bool get hasToken => _globalTestToken != null;

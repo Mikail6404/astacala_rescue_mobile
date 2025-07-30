@@ -3,7 +3,6 @@
 import 'package:astacala_rescue_mobile/cubits/forum/forum_cubit.dart';
 import 'package:astacala_rescue_mobile/models/disaster_report_card_model.dart';
 import 'package:astacala_rescue_mobile/models/forum_message_model.dart';
-import 'package:astacala_rescue_mobile/services/forum_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -30,22 +29,34 @@ class _ForumScreenState extends State<ForumScreen> {
   }
 
   void _postMessage() async {
-    if (_messageController.text.trim().isEmpty) return;
+    if (_messageController.text.trim().isEmpty) {
+      return;
+    }
 
     final priorityLevel = _isEmergencyMode ? 'emergency' : 'normal';
     final messageType = _isEmergencyMode ? 'emergency' : 'text';
 
-    context.read<ForumCubit>().postMessage(
-          message: _messageController.text.trim(),
-          parentMessageId: _replyingTo?.id,
-          messageType: messageType,
-          priorityLevel: priorityLevel,
-        );
+    try {
+      await context.read<ForumCubit>().postMessage(
+            message: _messageController.text.trim(),
+            parentMessageId: _replyingTo?.id,
+            messageType: messageType,
+            priorityLevel: priorityLevel,
+          );
 
-    _messageController.clear();
-    _replyingTo = null;
-    _isEmergencyMode = false;
-    FocusScope.of(context).unfocus();
+      _messageController.clear();
+      _replyingTo = null;
+      _isEmergencyMode = false;
+      FocusScope.of(context).unfocus();
+    } catch (e) {
+      // Show error to user
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Gagal mengirim pesan: $e'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
 
     // Scroll to bottom after posting
     Future.delayed(const Duration(milliseconds: 500), () {
@@ -74,126 +85,120 @@ class _ForumScreenState extends State<ForumScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => ForumCubit(
-        forumService: ForumService(),
-        disasterReportId: widget.report.id,
-      )..loadMessages(),
-      child: Scaffold(
-        appBar: AppBar(
-          title: Text(widget.report.title),
-          actions: [
-            BlocBuilder<ForumCubit, ForumState>(
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(widget.report.title),
+        actions: [
+          BlocBuilder<ForumCubit, ForumState>(
+            builder: (context, state) {
+              if (state is ForumLoaded && state.statistics != null) {
+                final unreadCount =
+                    state.statistics!['unread_messages'] as int? ?? 0;
+                if (unreadCount > 0) {
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 16.0),
+                    child: Chip(
+                      label: Text('$unreadCount baru'),
+                      backgroundColor: Colors.red.shade100,
+                      labelStyle: TextStyle(
+                        color: Colors.red.shade800,
+                        fontSize: 12,
+                      ),
+                    ),
+                  );
+                }
+              }
+              return const SizedBox();
+            },
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          // Statistics bar
+          _buildStatisticsBar(),
+
+          // Messages list
+          Expanded(
+            child: BlocBuilder<ForumCubit, ForumState>(
               builder: (context, state) {
-                if (state is ForumLoaded && state.statistics != null) {
-                  final unreadCount =
-                      state.statistics!['unread_messages'] as int? ?? 0;
-                  if (unreadCount > 0) {
-                    return Padding(
-                      padding: const EdgeInsets.only(right: 16.0),
-                      child: Chip(
-                        label: Text('$unreadCount baru'),
-                        backgroundColor: Colors.red.shade100,
-                        labelStyle: TextStyle(
-                          color: Colors.red.shade800,
-                          fontSize: 12,
+                if (state is ForumLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                } else if (state is ForumError) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.error_outline,
+                          size: 64,
+                          color: Colors.grey.shade400,
                         ),
+                        const SizedBox(height: 16),
+                        Text(
+                          state.message,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(color: Colors.grey.shade600),
+                        ),
+                        const SizedBox(height: 16),
+                        ElevatedButton(
+                          onPressed: () =>
+                              context.read<ForumCubit>().loadMessages(),
+                          child: const Text('Coba Lagi'),
+                        ),
+                      ],
+                    ),
+                  );
+                } else if (state is ForumLoaded) {
+                  if (state.messages.isEmpty) {
+                    return const Center(
+                      child: Text(
+                        'Belum ada pesan.\nMulai diskusi tentang bencana ini.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.grey),
                       ),
                     );
                   }
+
+                  return RefreshIndicator(
+                    onRefresh: () =>
+                        context.read<ForumCubit>().refreshMessages(),
+                    child: ListView.builder(
+                      controller: _scrollController,
+                      padding: const EdgeInsets.all(8.0),
+                      itemCount: state.messages.length,
+                      itemBuilder: (context, index) {
+                        return _MessageWidget(
+                          message: state.messages[index],
+                          onReply: _replyToMessage,
+                          onEdit: (message, newText) {
+                            context.read<ForumCubit>().updateMessage(
+                                  messageId: message.id!,
+                                  message: newText,
+                                );
+                          },
+                          onDelete: (message) {
+                            context
+                                .read<ForumCubit>()
+                                .deleteMessage(message.id!);
+                          },
+                        );
+                      },
+                    ),
+                  );
                 }
+
                 return const SizedBox();
               },
             ),
-          ],
-        ),
-        body: Column(
-          children: [
-            // Statistics bar
-            _buildStatisticsBar(),
+          ),
 
-            // Messages list
-            Expanded(
-              child: BlocBuilder<ForumCubit, ForumState>(
-                builder: (context, state) {
-                  if (state is ForumLoading) {
-                    return const Center(child: CircularProgressIndicator());
-                  } else if (state is ForumError) {
-                    return Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(
-                            Icons.error_outline,
-                            size: 64,
-                            color: Colors.grey.shade400,
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            state.message,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(color: Colors.grey.shade600),
-                          ),
-                          const SizedBox(height: 16),
-                          ElevatedButton(
-                            onPressed: () =>
-                                context.read<ForumCubit>().loadMessages(),
-                            child: const Text('Coba Lagi'),
-                          ),
-                        ],
-                      ),
-                    );
-                  } else if (state is ForumLoaded) {
-                    if (state.messages.isEmpty) {
-                      return const Center(
-                        child: Text(
-                          'Belum ada pesan.\nMulai diskusi tentang bencana ini.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: Colors.grey),
-                        ),
-                      );
-                    }
+          // Reply indicator
+          if (_replyingTo != null) _buildReplyIndicator(),
 
-                    return RefreshIndicator(
-                      onRefresh: () =>
-                          context.read<ForumCubit>().refreshMessages(),
-                      child: ListView.builder(
-                        controller: _scrollController,
-                        padding: const EdgeInsets.all(8.0),
-                        itemCount: state.messages.length,
-                        itemBuilder: (context, index) {
-                          return _MessageWidget(
-                            message: state.messages[index],
-                            onReply: _replyToMessage,
-                            onEdit: (message, newText) {
-                              context.read<ForumCubit>().updateMessage(
-                                    messageId: message.id!,
-                                    message: newText,
-                                  );
-                            },
-                            onDelete: (message) {
-                              context
-                                  .read<ForumCubit>()
-                                  .deleteMessage(message.id!);
-                            },
-                          );
-                        },
-                      ),
-                    );
-                  }
-
-                  return const SizedBox();
-                },
-              ),
-            ),
-
-            // Reply indicator
-            if (_replyingTo != null) _buildReplyIndicator(),
-
-            // Input field
-            _buildMessageInputField(),
-          ],
-        ),
+          // Input field
+          _buildMessageInputField(),
+        ],
       ),
     );
   }
@@ -334,8 +339,11 @@ class _ForumScreenState extends State<ForumScreen> {
           BlocBuilder<ForumCubit, ForumState>(
             builder: (context, state) {
               final isPosting = state is ForumMessagePosting;
+              final isLoading = state is ForumLoading;
+              final canSend = !isPosting && !isLoading;
+              
               return IconButton(
-                onPressed: isPosting ? null : _postMessage,
+                onPressed: canSend ? _postMessage : null,
                 icon: isPosting
                     ? const SizedBox(
                         width: 20,
@@ -344,7 +352,9 @@ class _ForumScreenState extends State<ForumScreen> {
                       )
                     : Icon(
                         Icons.send,
-                        color: _isEmergencyMode ? Colors.red : null,
+                        color: canSend
+                            ? (_isEmergencyMode ? Colors.red : null)
+                            : Colors.grey,
                       ),
               );
             },

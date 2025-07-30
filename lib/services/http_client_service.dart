@@ -26,7 +26,7 @@ class HttpClientService {
   // Request timeout duration
   static const Duration _requestTimeout = Duration(seconds: 15);
 
-  // Authentication token storage key
+  // Authentication token storage key (same as ApiService)
   static const String _tokenKey = 'auth_token';
 
   /// Get stored authentication token

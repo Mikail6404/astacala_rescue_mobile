@@ -3,15 +3,20 @@
 import 'package:astacala_rescue_mobile/models/disaster_report_card_model.dart';
 // Import the new forum screen
 import 'package:astacala_rescue_mobile/screens/forum/forum_screen.dart';
+// Import BLoC components for forum
+import 'package:astacala_rescue_mobile/cubits/forum/forum_cubit.dart';
+import 'package:astacala_rescue_mobile/services/forum_service.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class DetailScreen extends StatelessWidget {
   final DisasterReportCardModel report;
 
   const DetailScreen({super.key, required this.report});
-  
+
   // Helper widget for a section header
-  Widget _buildSectionHeader(BuildContext context, IconData icon, String title) {
+  Widget _buildSectionHeader(
+      BuildContext context, IconData icon, String title) {
     return Padding(
       padding: const EdgeInsets.only(top: 24.0, bottom: 8.0),
       child: Row(
@@ -78,7 +83,8 @@ class DetailScreen extends StatelessWidget {
                   // Disaster Title
                   Text(
                     report.title,
-                    style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+                    style: const TextStyle(
+                        fontSize: 24, fontWeight: FontWeight.bold),
                   ),
 
                   // Team Relawan Section
@@ -88,12 +94,15 @@ class DetailScreen extends StatelessWidget {
                   _buildInfoRow('No Telepon', '08787663582'),
 
                   // Informasi Data Bencana Section
-                  _buildSectionHeader(context, Icons.info, 'Informasi Data Bencana'),
-                  _buildInfoRow('Lokasi bencana', 'Cisompet, Kab. Garut, Jawa Barat'),
+                  _buildSectionHeader(
+                      context, Icons.info, 'Informasi Data Bencana'),
+                  _buildInfoRow(
+                      'Lokasi bencana', 'Cisompet, Kab. Garut, Jawa Barat'),
                   _buildInfoRow('Titik koordinat', '-6.988219, 107.644445'),
                   _buildInfoRow('Kondisi lokasi', 'Sedang'),
                   _buildInfoRow('Jumlah korban', '5 orang'),
-                  _buildInfoRow('Deskripsi', 'Kerusakan infrastruktur: 2 masjid, 10 rumah, 1 kantor desa.'),
+                  _buildInfoRow('Deskripsi',
+                      'Kerusakan infrastruktur: 2 masjid, 10 rumah, 1 kantor desa.'),
 
                   // --- Add this Button ---
                   const SizedBox(height: 24),
@@ -106,7 +115,13 @@ class DetailScreen extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (context) => ForumScreen(report: report),
+                            builder: (context) => BlocProvider(
+                              create: (context) => ForumCubit(
+                                forumService: ForumService(),
+                                disasterReportId: report.id,
+                              )..loadMessages(),
+                              child: ForumScreen(report: report),
+                            ),
                           ),
                         );
                       },

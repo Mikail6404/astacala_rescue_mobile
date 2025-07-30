@@ -127,6 +127,7 @@ class AuthCubit extends Cubit<AuthState> {
   // --- Check Authentication Status ---
   Future<void> checkAuthStatus() async {
     final token = await ApiService.getAuthToken();
+    
     if (token != null && token.isNotEmpty) {
       // Token exists - assume it's valid for faster startup
       // Only verify token validity if we need to make an authenticated request

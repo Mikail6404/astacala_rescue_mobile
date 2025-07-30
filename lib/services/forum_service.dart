@@ -65,13 +65,15 @@ class ForumService {
 
       if (response.statusCode == 201) {
         final jsonData = json.decode(response.body);
-        return ForumMessageModel.fromJson(jsonData['data']);
+        final newMessage = ForumMessageModel.fromJson(jsonData['data']);
+        return newMessage;
       } else {
         final errorData = json.decode(response.body);
-        throw Exception(errorData['message'] ?? 'Failed to post message');
+        final errorMessage = errorData['message'] ?? 'Failed to post message';
+        throw Exception(errorMessage);
       }
     } catch (e) {
-      debugPrint('Error in postMessage: $e');
+      debugPrint('ForumService: Error posting message: $e');
       rethrow;
     }
   }

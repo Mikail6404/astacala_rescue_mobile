@@ -137,6 +137,39 @@ class ForumCubit extends Cubit<ForumState> {
     String messageType = 'text',
     String priorityLevel = 'normal',
   }) async {
+    // If state is loading, wait for it to complete or handle gracefully
+    if (state is ForumLoading) {
+      debugPrint('ForumCubit: State is loading, waiting for completion');
+      // Wait for the loading to complete
+      await Future.delayed(const Duration(milliseconds: 100));
+      
+      // Check again after waiting
+      if (state is ForumLoading) {
+        debugPrint('ForumCubit: Still loading, proceeding with empty message list');
+        // Create a temporary loaded state with empty messages to allow posting
+        final tempMessages = <ForumMessageModel>[];
+        emit(ForumMessagePosting(messages: tempMessages));
+        
+        try {
+          await _forumService.postMessage(
+            disasterReportId: disasterReportId,
+            message: message,
+            parentMessageId: parentMessageId,
+            messageType: messageType,
+            priorityLevel: priorityLevel,
+          );
+
+          // Load all messages after posting to get the updated list
+          await loadMessages();
+          return;
+        } catch (e) {
+          debugPrint('ForumCubit: Error posting during loading state: $e');
+          emit(ForumError(message: 'Gagal mengirim pesan: ${e.toString()}'));
+          return;
+        }
+      }
+    }
+    
     if (state is ForumLoaded) {
       final currentState = state as ForumLoaded;
       emit(ForumMessagePosting(messages: currentState.messages));
@@ -173,10 +206,14 @@ class ForumCubit extends Cubit<ForumState> {
         // Transition back to loaded state
         emit(ForumLoaded(messages: updatedMessages, statistics: statistics));
       } catch (e) {
+        debugPrint('ForumCubit: Error posting message: $e');
         emit(ForumError(message: 'Gagal mengirim pesan: ${e.toString()}'));
         // Return to previous state
         emit(currentState);
       }
+    } else {
+      debugPrint('ForumCubit: Invalid state for posting: ${state.runtimeType}');
+      emit(ForumError(message: 'Forum belum siap. Silakan coba lagi.'));
     }
   }
 
