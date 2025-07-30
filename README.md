@@ -360,7 +360,7 @@ This project includes comprehensive documentation organized in the [`/documentat
 - **App Store Deployment**: Commercial release preparation
 
 > **🤝 Collaboration:** Web platform being developed by Gibran using Laravel + SQL  
-> **🔗 Web Repository:** https://github.com/gibranaja27/astacala_rescue
+> **🔗 Web Repository:** https://github.com/gibranaja27/astacala_resque
 
 ---
 
@@ -383,7 +383,7 @@ This project represents a complete Information Systems solution demonstrating:
 - **👨‍💻 Mikail (Mobile Developer)**: Flutter frontend, testing, documentation
   - **Repository**: https://github.com/Mikail6404/astacala_rescue_mobile/tree/nitro-AN-515-57
 - **👨‍💻 Gibran (Web Developer)**: Command center dashboard, backend API
-  - **Repository**: https://github.com/gibranaja27/astacala_rescue
+  - **Repository**: https://github.com/gibranaja27/astacala_resque
 - **🏫 Academic Supervisor**: Telkom University Faculty
 
 > **🚧 Development Strategy:** Mobile-first completion → Web integration (sequential development for quality focus)

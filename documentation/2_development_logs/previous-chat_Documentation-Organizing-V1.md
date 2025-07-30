@@ -597,7 +597,7 @@ Mikail6404: Add this github repository too:
 
 Mikail/Mobile: https://github.com/Mikail6404/astacala_rescue_mobile/tree/nitro-AN-515-57
 
-Gibran/Web: https://github.com/gibranaja27/astacala_rescue
+Gibran/Web: https://github.com/gibranaja27/astacala_resque
 
 GitHub Copilot: 
 ```
@@ -640,7 +640,7 @@ I've updated both knowledge transfer documents with the GitHub repository inform
 ### **🔗 Repository Information Now Documented:**
 
 ✅ **Mobile App (Mikail):** https://github.com/Mikail6404/astacala_rescue_mobile/tree/nitro-AN-515-57  
-✅ **Web Platform (Gibran):** https://github.com/gibranaja27/astacala_rescue  
+✅ **Web Platform (Gibran):** https://github.com/gibranaja27/astacala_resque  
 
 ### **🎯 Benefits for Future AI Agents:**
 - **Direct Access:** Clear links to both codebases for analysis

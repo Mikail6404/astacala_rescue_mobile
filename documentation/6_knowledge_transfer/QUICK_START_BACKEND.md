@@ -87,7 +87,7 @@ The complete Laravel backend has been successfully implemented and is production
 
 ### **Project Repositories**
 - **Mobile App (Mikail):** https://github.com/Mikail6404/astacala_rescue_mobile/tree/nitro-AN-515-57
-- **Web Platform (Gibran):** https://github.com/gibranaja27/astacala_rescue *(Future integration)*
+- **Web Platform (Gibran):** https://github.com/gibranaja27/astacala_resque *(Future integration)*
 
 ### **Code Structure**What Needs Backend Integration**
 - 🔄 **Authentication System:** Replace mock login/register with JWT APIs

@@ -1154,7 +1154,7 @@ web: flutter build web --release
 - **Mobile Developer:** Mikail Fadli (Lead Flutter Developer) - **FOCUS: Complete mobile backend integration**
   - **Repository:** https://github.com/Mikail6404/astacala_rescue_mobile/tree/nitro-AN-515-57
 - **Web Developer:** Gibran (Full-stack Web Platform) - **PARALLEL: Laravel + SQL web development**
-  - **Repository:** https://github.com/gibranaja27/astacala_rescue
+  - **Repository:** https://github.com/gibranaja27/astacala_resque
 - **Academic Supervisor:** [Supervisor Name] - Universitas Telkom
 - **Industry Partner:** Yayasan Astacala (Disaster Response Foundation)
 
@@ -1205,7 +1205,7 @@ web: flutter build web --release
 - **Academic Email:** [University Email]
 - **Project Repositories:** 
   - **Mobile App (Mikail):** https://github.com/Mikail6404/astacala_rescue_mobile/tree/nitro-AN-515-57
-  - **Web Platform (Gibran):** https://github.com/gibranaja27/astacala_rescue
+  - **Web Platform (Gibran):** https://github.com/gibranaja27/astacala_resque
 - **Documentation Site:** [If applicable]
 
 ### **🤝 Stakeholder Information**
