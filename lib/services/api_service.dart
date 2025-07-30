@@ -2,6 +2,7 @@
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -11,13 +12,14 @@ class ApiService {
   static String get baseUrl {
     if (kIsWeb) {
       // For web, use localhost
-      return 'http://localhost:8000/api';
+      return 'http://127.0.0.1:8000/api';
     } else if (Platform.isAndroid) {
       // For Android emulator, use 10.0.2.2 (maps to host's localhost)
       return 'http://10.0.2.2:8000/api';
     } else {
-      // For iOS simulator and other platforms, use localhost
-      return 'http://localhost:8000/api';
+      // For iOS simulator and other platforms, use 127.0.0.1 instead of localhost
+      // This resolves potential DNS resolution issues in test environments
+      return 'http://127.0.0.1:8000/api';
     }
   }
 
@@ -34,20 +36,37 @@ class ApiService {
 
   /// Get stored authentication token
   static Future<String?> getAuthToken() async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(_tokenKey);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString(_tokenKey);
+      return token;
+    } catch (e) {
+      // Handle case where SharedPreferences plugin is not available (e.g., in test environment)
+      print('ApiService: SharedPreferences not available: $e');
+      return null;
+    }
   }
 
   /// Store authentication token
   static Future<void> setAuthToken(String token) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(_tokenKey, token);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_tokenKey, token);
+    } catch (e) {
+      print('ApiService: Failed to store token in SharedPreferences: $e');
+      // Continue without storing if SharedPreferences is not available
+    }
   }
 
   /// Clear authentication token
   static Future<void> clearAuthToken() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(_tokenKey);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove(_tokenKey);
+    } catch (e) {
+      print('ApiService: Failed to clear token from SharedPreferences: $e');
+      // Continue without clearing if SharedPreferences is not available
+    }
   }
 
   /// Get headers with authentication token
@@ -56,6 +75,7 @@ class ApiService {
     final headers = {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
+      'User-Agent': 'Astacala-Rescue-Mobile/1.0.0 (Flutter; Dart)',
     };
 
     if (includeAuth) {
@@ -396,11 +416,15 @@ class ApiService {
     final fields = {
       'title': title,
       'description': description,
-      'type': type,
-      'severity': severity,
+      'disasterType':
+          type.toUpperCase(), // Backend expects disasterType in uppercase
+      'severityLevel':
+          severity.toUpperCase(), // Backend expects severityLevel in uppercase
       'latitude': latitude.toString(),
       'longitude': longitude.toString(),
-      if (location != null) 'location': location,
+      'incidentTimestamp': DateTime.now().toIso8601String(), // Required field
+      if (location != null)
+        'locationName': location, // Backend expects locationName
     };
 
     final files = <String, File>{};

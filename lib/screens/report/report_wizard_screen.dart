@@ -10,6 +10,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:astacala_rescue_mobile/widgets/feedback_animations.dart';
 import 'package:astacala_rescue_mobile/widgets/micro_interactions.dart';
 import 'package:astacala_rescue_mobile/cubits/report/report_cubit.dart';
+import 'package:astacala_rescue_mobile/cubits/report/report_state.dart';
 import 'package:astacala_rescue_mobile/models/report_data.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -202,159 +203,195 @@ class _ReportWizardScreenState extends State<ReportWizardScreen>
         additionalNotes: _descriptionController.text,
       );
 
+      // Submit to backend - response will be handled by BlocListener
       context.read<ReportCubit>().submitReport(reportData);
-      FeedbackAnimations.showSuccess(context, 'Laporan berhasil dikirim!');
-
-      // Navigate back after short delay
-      Future.delayed(const Duration(seconds: 2), () {
-        if (mounted) {
-          Navigator.of(context).pop();
-        }
-      });
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.grey[50],
-      appBar: AppBar(
-        title: const Text('Buat Laporan Bencana'),
-        backgroundColor: Colors.white,
-        elevation: 0,
-        surfaceTintColor: Colors.transparent,
-        leading: IconButton(
-          icon: Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: Colors.grey[100],
-              borderRadius: BorderRadius.circular(8),
+    return BlocListener<ReportCubit, ReportState>(
+      listener: (context, state) {
+        if (state is ReportSubmissionSuccess) {
+          // Navigate back immediately
+          Navigator.of(context).pop();
+
+          // Show simple success message after navigation
+          Future.delayed(const Duration(milliseconds: 100), () {
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Row(
+                    children: [
+                      Icon(Icons.check_circle, color: Colors.white),
+                      SizedBox(width: 12),
+                      Text('Laporan berhasil dikirim!'),
+                    ],
+                  ),
+                  backgroundColor: Colors.green,
+                  duration: Duration(seconds: 3),
+                ),
+              );
+            }
+          });
+        } else if (state is ReportSubmissionFailure) {
+          // Show error message with specific error details
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('Gagal mengirim laporan: ${state.error}'),
+              backgroundColor: Colors.red,
+              duration: const Duration(seconds: 4),
             ),
-            child: const Icon(Icons.arrow_back, size: 20),
+          );
+        }
+      },
+      child: Scaffold(
+        backgroundColor: Colors.grey[50],
+        appBar: AppBar(
+          title: const Text('Buat Laporan Bencana'),
+          backgroundColor: Colors.white,
+          elevation: 0,
+          surfaceTintColor: Colors.transparent,
+          leading: IconButton(
+            icon: Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.grey[100],
+                borderRadius: BorderRadius.circular(8),
+              ),
+              child: const Icon(Icons.arrow_back, size: 20),
+            ),
+            onPressed: () => Navigator.pop(context),
           ),
-          onPressed: () => Navigator.pop(context),
         ),
-      ),
-      body: Column(
-        children: [
-          // Progress Header
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [
-                  const Color(0xFF8B0000),
-                  const Color(0xFF8B0000).withValues(alpha: 0.8),
+        body: Column(
+          children: [
+            // Progress Header
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    const Color(0xFF8B0000),
+                    const Color(0xFF8B0000).withValues(alpha: 0.8),
+                  ],
+                ),
+              ),
+              child: Column(
+                children: [
+                  // Progress Bar
+                  AnimatedBuilder(
+                    animation: _progressAnimation,
+                    builder: (context, child) {
+                      return LinearProgressIndicator(
+                        value: _progressAnimation.value,
+                        backgroundColor: Colors.white.withValues(alpha: 0.3),
+                        valueColor:
+                            const AlwaysStoppedAnimation<Color>(Colors.white),
+                        minHeight: 6,
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  // Step Indicator
+                  AnimatedBuilder(
+                    animation: _stepAnimation,
+                    builder: (context, child) {
+                      return Transform.scale(
+                        scale: 0.8 + (_stepAnimation.value * 0.2),
+                        child: Text(
+                          'Langkah ${currentStep + 1} dari $totalSteps',
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    _getStepTitle(),
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ],
               ),
             ),
-            child: Column(
-              children: [
-                // Progress Bar
-                AnimatedBuilder(
-                  animation: _progressAnimation,
-                  builder: (context, child) {
-                    return LinearProgressIndicator(
-                      value: _progressAnimation.value,
-                      backgroundColor: Colors.white.withValues(alpha: 0.3),
-                      valueColor:
-                          const AlwaysStoppedAnimation<Color>(Colors.white),
-                      minHeight: 6,
-                    );
-                  },
-                ),
-                const SizedBox(height: 16),
-                // Step Indicator
-                AnimatedBuilder(
-                  animation: _stepAnimation,
-                  builder: (context, child) {
-                    return Transform.scale(
-                      scale: 0.8 + (_stepAnimation.value * 0.2),
-                      child: Text(
-                        'Langkah ${currentStep + 1} dari $totalSteps',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _getStepTitle(),
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
+
+            // Content
+            Expanded(
+              child: PageView(
+                controller: _pageController,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  _buildTeamInfoStep(),
+                  _buildDisasterInfoStep(),
+                  _buildLocationStep(),
+                  _buildPhotosStep(),
+                  _buildReviewStep(),
+                ],
+              ),
+            ),
+
+            // Navigation buttons
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.1),
+                    blurRadius: 10,
+                    offset: const Offset(0, -2),
                   ),
-                ),
-              ],
-            ),
-          ),
-
-          // Content
-          Expanded(
-            child: PageView(
-              controller: _pageController,
-              physics: const NeverScrollableScrollPhysics(),
-              children: [
-                _buildTeamInfoStep(),
-                _buildDisasterInfoStep(),
-                _buildLocationStep(),
-                _buildPhotosStep(),
-                _buildReviewStep(),
-              ],
-            ),
-          ),
-
-          // Navigation buttons
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.1),
-                  blurRadius: 10,
-                  offset: const Offset(0, -2),
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                if (currentStep > 0)
-                  Expanded(
-                    child: OutlinedButton(
-                      onPressed: _previousStep,
-                      style: OutlinedButton.styleFrom(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        side: const BorderSide(color: Color(0xFF8B0000)),
+                ],
+              ),
+              child: Row(
+                children: [
+                  if (currentStep > 0)
+                    Expanded(
+                      child: OutlinedButton(
+                        onPressed: _previousStep,
+                        style: OutlinedButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          side: const BorderSide(color: Color(0xFF8B0000)),
+                        ),
+                        child: const Text('Kembali'),
                       ),
-                      child: const Text('Kembali'),
+                    ),
+                  if (currentStep > 0) const SizedBox(width: 16),
+                  Expanded(
+                    flex: 2,
+                    child: BlocBuilder<ReportCubit, ReportState>(
+                      builder: (context, state) {
+                        final isLoading = state is ReportSubmissionLoading;
+                        return AnimatedButton(
+                          text: currentStep == totalSteps - 1
+                              ? (isLoading ? 'Mengirim...' : 'Kirim Laporan')
+                              : 'Lanjut',
+                          onPressed: isLoading
+                              ? null
+                              : (currentStep == totalSteps - 1
+                                  ? _submitReport
+                                  : _nextStep),
+                          icon: currentStep == totalSteps - 1
+                              ? (isLoading ? Icons.hourglass_empty : Icons.send)
+                              : Icons.arrow_forward,
+                        );
+                      },
                     ),
                   ),
-                if (currentStep > 0) const SizedBox(width: 16),
-                Expanded(
-                  flex: 2,
-                  child: AnimatedButton(
-                    text: currentStep == totalSteps - 1
-                        ? 'Kirim Laporan'
-                        : 'Lanjut',
-                    onPressed: currentStep == totalSteps - 1
-                        ? _submitReport
-                        : _nextStep,
-                    icon: currentStep == totalSteps - 1
-                        ? Icons.send
-                        : Icons.arrow_forward,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -764,7 +801,7 @@ class _ReportWizardScreenState extends State<ReportWizardScreen>
         ),
       ),
     );
-  }
+  } // Missing closing brace for _buildReviewStep() method
 
   Widget _buildInputField({
     required TextEditingController controller,

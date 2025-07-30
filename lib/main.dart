@@ -1,16 +1,28 @@
 // package:astacala_rescue_mobile/main.dart
 
 import 'package:astacala_rescue_mobile/cubits/auth/auth_cubit.dart';
+import 'package:astacala_rescue_mobile/cubits/statistics_cubit.dart';
+import 'package:astacala_rescue_mobile/cubits/user_account/user_account_cubit.dart';
+import 'package:astacala_rescue_mobile/services/statistics_service.dart';
+import 'package:astacala_rescue_mobile/services/history_service.dart';
 // Import the new wrapper
 import 'package:astacala_rescue_mobile/screens/auth/auth_wrapper.dart';
+import 'package:astacala_rescue_mobile/screens/history/history_screen.dart';
 import 'package:astacala_rescue_mobile/utils/app_colors.dart';
 import 'package:astacala_rescue_mobile/utils/app_spacing.dart';
 import 'package:astacala_rescue_mobile/utils/app_typography.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Indonesian locale data
+  await initializeDateFormatting('id_ID', null);
+
   runApp(const MyApp());
 }
 
@@ -19,14 +31,32 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Provide the AuthCubit to the entire app
-    return BlocProvider(
-      create: (context) => AuthCubit(),
+    // Provide multiple cubits to the entire app
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => AuthCubit()),
+        BlocProvider(create: (context) => StatisticsCubit(StatisticsService())),
+        BlocProvider(create: (context) => UserAccountCubit(HistoryService())),
+      ],
       child: MaterialApp(
         title: 'Astacala Rescue',
         debugShowCheckedModeBanner: false,
         theme: _buildTheme(),
         home: const AuthWrapper(),
+        routes: {
+          '/history': (context) => const HistoryScreen(),
+        },
+        // Add localization support
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [
+          Locale('id', 'ID'), // Indonesian
+          Locale('en', 'US'), // English (fallback)
+        ],
+        locale: const Locale('id', 'ID'),
       ),
     );
   }

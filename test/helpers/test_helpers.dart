@@ -1,250 +1,294 @@
-// Test helper utilities for Astacala Rescue Mobile
 // test/helpers/test_helpers.dart
 
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:http/http.dart' as http;
+import 'package:astacala_rescue_mobile/cubits/auth/auth_cubit.dart';
+import 'package:astacala_rescue_mobile/cubits/auth/auth_state.dart';
+import 'package:astacala_rescue_mobile/cubits/report/report_cubit.dart';
+import 'package:astacala_rescue_mobile/cubits/report/report_state.dart';
+import 'package:astacala_rescue_mobile/cubits/profile/profile_cubit.dart';
+import 'package:astacala_rescue_mobile/cubits/profile/profile_state.dart';
+import 'package:astacala_rescue_mobile/services/api_service.dart';
+import 'mock_data.dart';
 
-/// Common test utilities for frontend interface testing
-
+/// Core testing utilities for Astacala Rescue Mobile
 class TestHelpers {
-  /// Creates a basic MaterialApp wrapper for widget testing
-  static Widget createTestApp({required Widget child}) {
-    return MaterialApp(
-      home: Scaffold(body: child),
-    );
-  }
-
-  /// Creates a MaterialApp with navigation for route testing
-  static Widget createTestAppWithRoutes({
-    required Widget home,
-    Map<String, WidgetBuilder>? routes,
+  /// Creates a test widget with all necessary providers
+  static Widget createTestApp({
+    required Widget child,
+    AuthCubit? authCubit,
+    ReportCubit? reportCubit,
+    ProfileCubit? profileCubit,
   }) {
     return MaterialApp(
-      home: home,
-      routes: routes ?? {},
+      home: MultiBlocProvider(
+        providers: [
+          BlocProvider<AuthCubit>(
+            create: (_) => authCubit ?? MockAuthCubit(),
+          ),
+          BlocProvider<ReportCubit>(
+            create: (_) => reportCubit ?? MockReportCubit(),
+          ),
+          BlocProvider<ProfileCubit>(
+            create: (_) => profileCubit ?? MockProfileCubit(),
+          ),
+        ],
+        child: child,
+      ),
     );
   }
 
-  /// Pumps widget and waits for all animations to complete
-  static Future<void> pumpAndSettleWidget(
-    WidgetTester tester,
-    Widget widget,
-  ) async {
+  /// Pumps a widget and waits for all animations to complete
+  static Future<void> pumpAndSettle(WidgetTester tester, Widget widget) async {
     await tester.pumpWidget(widget);
     await tester.pumpAndSettle();
   }
 
-  /// Enters text and triggers a frame
-  static Future<void> enterTextAndPump(
-    WidgetTester tester,
-    Finder finder,
-    String text,
-  ) async {
-    await tester.enterText(finder, text);
-    await tester.pump();
+  /// Finds a widget by its text content
+  static Finder findByText(String text) {
+    return find.text(text);
   }
 
-  /// Taps widget and triggers a frame
-  static Future<void> tapAndPump(
-    WidgetTester tester,
-    Finder finder,
-  ) async {
+  /// Finds a widget by its key
+  static Finder findByKey(String key) {
+    return find.byKey(Key(key));
+  }
+
+  /// Finds a widget by its type
+  static Finder findByType<T>() {
+    return find.byType(T);
+  }
+
+  /// Taps a widget and pumps the frame
+  static Future<void> tapAndPump(WidgetTester tester, Finder finder) async {
     await tester.tap(finder);
     await tester.pump();
   }
 
-  /// Simulates scroll gesture
-  static Future<void> scrollAndPump(
-    WidgetTester tester,
-    Finder finder,
-    Offset offset,
-  ) async {
-    await tester.drag(finder, offset);
+  /// Enters text into a text field
+  static Future<void> enterText(
+      WidgetTester tester, Finder finder, String text) async {
+    await tester.enterText(finder, text);
     await tester.pump();
   }
 
-  /// Verifies text exists on screen
-  static void expectTextExists(String text) {
-    expect(find.text(text), findsOneWidget);
+  /// Scrolls to find a widget in a scrollable
+  static Future<void> scrollToFind(WidgetTester tester, Finder finder) async {
+    await tester.scrollUntilVisible(finder, 500.0);
   }
 
-  /// Verifies text exists multiple times
-  static void expectTextExistsMultiple(String text, int count) {
-    expect(find.text(text), findsNWidgets(count));
+  /// Verifies that a widget exists
+  static void expectToFind(Finder finder) {
+    expect(finder, findsOneWidget);
   }
 
-  /// Verifies widget type exists
-  static void expectWidgetExists<T>() {
-    expect(find.byType(T), findsOneWidget);
+  /// Verifies that a widget does not exist
+  static void expectNotToFind(Finder finder) {
+    expect(finder, findsNothing);
   }
 
-  /// Verifies icon exists
-  static void expectIconExists(IconData icon) {
-    expect(find.byIcon(icon), findsOneWidget);
+  /// Verifies that multiple widgets exist
+  static void expectToFindMultiple(Finder finder, int count) {
+    expect(finder, findsNWidgets(count));
   }
 
-  /// Verifies widget with key exists
-  static void expectKeyExists(String key) {
-    expect(find.byKey(Key(key)), findsOneWidget);
+  /// Waits for a specific condition to be true
+  static Future<void> waitFor(WidgetTester tester, Finder finder,
+      {Duration timeout = const Duration(seconds: 5)}) async {
+    final stopwatch = Stopwatch()..start();
+
+    while (stopwatch.elapsed < timeout) {
+      await tester.pump();
+      if (tester.any(finder)) {
+        return;
+      }
+      await Future.delayed(const Duration(milliseconds: 100));
+    }
+
+    throw TimeoutException('Widget not found within timeout', timeout);
+  }
+
+  /// Simulates device back button press
+  static Future<void> pressBackButton(WidgetTester tester) async {
+    await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      'flutter/navigation',
+      null,
+      (data) {},
+    );
+  }
+
+  /// Creates a mock authenticated state for testing
+  static void setUpAuthenticatedUser() {
+    // Mock user is already logged in for tests
+  }
+
+  /// Creates a mock unauthenticated state for testing
+  static void setUpUnauthenticatedUser() {
+    // Mock user is not logged in for tests
+  }
+
+  /// Ensures backend server is running for integration tests
+  static Future<void> ensureBackendRunning() async {
+    // For now, this is a placeholder - in a real test environment,
+    // you might want to check if the server is responding
+    await Future.delayed(const Duration(milliseconds: 100));
+  }
+
+  /// Authenticates a test user and returns the token
+  static Future<String> authenticateTestUser() async {
+    print('DEBUG: Starting authenticateTestUser...');
+
+    // List of possible test user emails to try
+    final testEmails = [
+      'test@example.com',
+      'testuser@example.com',
+      'admin@example.com',
+    ];
+
+    for (final email in testEmails) {
+      try {
+        print(
+            'DEBUG: Attempting raw HTTP login with $email (bypassing ApiService.login)...');
+
+        // Make raw HTTP request to avoid SharedPreferences issues in tests
+        final url = Uri.parse('http://127.0.0.1:8000/api/auth/login');
+        final headers = {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+          'User-Agent': 'Astacala-Rescue-Mobile/1.0.0 (Flutter; Dart)',
+        };
+
+        final body = jsonEncode({
+          'email': email,
+          'password': 'password123',
+        });
+
+        print('DEBUG: Sending login request to $url');
+        print('DEBUG: Request body: $body');
+
+        final response = await http.post(url, headers: headers, body: body);
+
+        print('DEBUG: Response status: ${response.statusCode}');
+        print('DEBUG: Response body: ${response.body}');
+
+        if (response.statusCode == 200) {
+          final data = jsonDecode(response.body) as Map<String, dynamic>;
+
+          // Extract token directly from the login response
+          if (data['success'] == true &&
+              data['data'] != null &&
+              data['data']['tokens'] != null &&
+              data['data']['tokens']['accessToken'] != null) {
+            final token = data['data']['tokens']['accessToken'] as String;
+            print('DEBUG: ✅ SUCCESS with $email - Token extracted: $token');
+
+            // Set the token directly in the API service for future requests
+            ApiService.setTestToken(token);
+
+            return token;
+          } else {
+            print(
+                'DEBUG: ❌ Login successful but no token in response: ${data.toString()}');
+          }
+        } else {
+          print(
+              'DEBUG: ❌ Login failed for $email with status ${response.statusCode}: ${response.body}');
+        }
+      } catch (e) {
+        print('DEBUG: ❌ Error with $email: $e');
+      }
+    }
+
+    throw Exception(
+        'Authentication failed: Unable to login with any test credentials');
+  }
+
+  /// Cleans up test data after tests complete
+  static Future<void> cleanupTestData() async {
+    // Placeholder for cleanup logic
+    await Future.delayed(const Duration(milliseconds: 100));
   }
 }
 
-/// Mock data for testing
-class MockData {
-  static const String sampleTeamName = 'Tim Alpha Jakarta';
-  static const String samplePhone = '081234567890';
-  static const String sampleLocation = 'Jakarta Selatan';
-  static const String sampleCoordinates = '-6.200000, 106.816666';
-  static const String sampleDescription =
-      'Banjir setinggi 2 meter di kawasan Kemang';
-  static const int sampleVictimCount = 10;
-  static const int samplePersonnelCount = 5;
+/// Mock Cubits for testing
+class MockAuthCubit extends AuthCubit {
+  @override
+  Future<void> login(String emailOrUsername, String password) async {
+    // Mock login implementation
+    emit(AuthLoading());
+    await Future.delayed(const Duration(milliseconds: 500));
+    emit(AuthSuccess());
+  }
 
-  static const List<String> disasterTypes = [
-    'Banjir',
-    'Gempa',
-    'Kebakaran',
-    'Tanah Longsor',
-    'Tsunami',
-  ];
+  @override
+  Future<void> register({
+    required String name,
+    required String email,
+    required String password,
+    required String passwordConfirmation,
+    String? phone,
+    String? organization,
+    String? birthDate,
+  }) async {
+    // Mock register implementation
+    emit(AuthLoading());
+    await Future.delayed(const Duration(milliseconds: 500));
+    emit(AuthSuccess());
+  }
 
-  static const List<String> severityLevels = [
-    'Ringan',
-    'Sedang',
-    'Berat',
-    'Sangat Berat',
-  ];
-
-  static const List<Map<String, dynamic>> sampleDisasterReports = [
-    {
-      'title': 'Banjir di Jakarta Selatan',
-      'location': 'Kemang, Jakarta Selatan',
-      'type': 'Banjir',
-      'severity': 'Sedang',
-      'time': '2 jam yang lalu',
-      'status': 'Sedang Ditangani',
-      'victimCount': 10,
-    },
-    {
-      'title': 'Gempa 6.2 SR di Bandung',
-      'location': 'Bandung Barat',
-      'type': 'Gempa',
-      'severity': 'Berat',
-      'time': '5 jam yang lalu',
-      'status': 'Membutuhkan Bantuan',
-      'victimCount': 25,
-    },
-    {
-      'title': 'Kebakaran Pemukiman',
-      'location': 'Tanah Abang, Jakarta Pusat',
-      'type': 'Kebakaran',
-      'severity': 'Sedang',
-      'time': '1 hari yang lalu',
-      'status': 'Tertangani',
-      'victimCount': 0,
-    },
-  ];
-
-  static const Map<String, dynamic> sampleUserProfile = {
-    'username': 'john_rescuer',
-    'fullName': 'John Doe',
-    'birthDate': '1990-01-01',
-    'phone': '081234567890',
-    'organization': 'Astacala Rescue Jakarta',
-    'profileImageUrl': 'https://example.com/profile.jpg',
-  };
+  @override
+  Future<void> logout() async {
+    // Mock logout implementation
+    emit(AuthLoading());
+    await Future.delayed(const Duration(milliseconds: 300));
+    emit(AuthInitial());
+  }
 }
 
-/// Custom matchers for testing
-class CustomMatchers {
-  /// Matches Indonesian phone number format
-  static Matcher get isValidIndonesianPhone => matches(r'^08\d{8,}$');
+class MockReportCubit extends ReportCubit {
+  @override
+  Future<void> submitReport(dynamic data) async {
+    // Mock report submission
+    emit(ReportSubmissionLoading());
+    await Future.delayed(const Duration(milliseconds: 1000));
+    emit(ReportSubmissionSuccess());
+  }
 
-  /// Matches coordinate format
-  static Matcher get isValidCoordinates =>
-      matches(r'^-?\d+\.?\d*,\s*-?\d+\.?\d*$');
-
-  /// Matches date format YYYY-MM-DD
-  static Matcher get isValidDateFormat => matches(r'^\d{4}-\d{2}-\d{2}$');
-
-  /// Matches non-empty string
-  static Matcher get isNonEmptyString => allOf(isA<String>(), isNot(isEmpty));
-
-  /// Matches positive integer
-  static Matcher get isPositiveInteger => allOf(isA<int>(), greaterThan(0));
-
-  /// Matches non-negative integer
-  static Matcher get isNonNegativeInteger =>
-      allOf(isA<int>(), greaterThanOrEqualTo(0));
+  @override
+  Future<void> fetchDashboardStats() async {
+    // Mock dashboard stats
+    emit(DashboardStatsLoaded({'total_reports': 10, 'pending_reports': 2}));
+  }
 }
 
-/// Form validation helpers
-class FormValidationHelpers {
-  /// Validates team name field
-  static String? validateTeamName(String? value) {
-    if (value == null || value.trim().isEmpty) {
-      return 'Nama tim wajib diisi';
-    }
-    if (value.trim().length < 3) {
-      return 'Nama tim minimal 3 karakter';
-    }
-    return null;
+class MockProfileCubit extends ProfileCubit {
+  @override
+  Future<void> fetchUserProfile() async {
+    // Mock profile fetch
+    emit(ProfileLoading());
+    await Future.delayed(const Duration(milliseconds: 500));
+    emit(ProfileLoaded(MockData.testUserProfile));
   }
 
-  /// Validates phone number field
-  static String? validatePhone(String? value) {
-    if (value == null || value.trim().isEmpty) {
-      return 'Nomor telepon wajib diisi';
-    }
-    if (!RegExp(r'^08\d{8,}$').hasMatch(value.replaceAll(' ', ''))) {
-      return 'Format nomor telepon tidak valid';
-    }
-    return null;
+  @override
+  Future<void> updateUserProfile(dynamic profile) async {
+    // Mock profile update
+    emit(ProfileLoading());
+    await Future.delayed(const Duration(milliseconds: 500));
+    emit(ProfileUpdateSuccess());
   }
+}
 
-  /// Validates personnel count
-  static String? validatePersonnelCount(String? value) {
-    if (value == null || value.trim().isEmpty) {
-      return 'Jumlah personil wajib diisi';
-    }
-    final count = int.tryParse(value);
-    if (count == null || count <= 0) {
-      return 'Jumlah personil harus lebih dari 0';
-    }
-    return null;
-  }
+/// Custom exceptions for testing
+class TimeoutException implements Exception {
+  final String message;
+  final Duration timeout;
 
-  /// Validates victim count
-  static String? validateVictimCount(String? value) {
-    if (value == null || value.trim().isEmpty) {
-      return null; // Optional field
-    }
-    final count = int.tryParse(value);
-    if (count == null || count < 0) {
-      return 'Jumlah korban tidak valid';
-    }
-    return null;
-  }
+  const TimeoutException(this.message, this.timeout);
 
-  /// Validates description
-  static String? validateDescription(String? value) {
-    if (value == null || value.trim().isEmpty) {
-      return 'Deskripsi wajib diisi';
-    }
-    if (value.trim().length < 10) {
-      return 'Deskripsi minimal 10 karakter';
-    }
-    return null;
-  }
-
-  /// Validates coordinates
-  static String? validateCoordinates(String? value) {
-    if (value == null || value.trim().isEmpty) {
-      return 'Koordinat wajib diisi';
-    }
-    if (!RegExp(r'^-?\d+\.?\d*,\s*-?\d+\.?\d*$').hasMatch(value)) {
-      return 'Format koordinat tidak valid (contoh: -6.200000, 106.816666)';
-    }
-    return null;
-  }
+  @override
+  String toString() => 'TimeoutException: $message (timeout: $timeout)';
 }

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:astacala_rescue_mobile/screens/report/report_wizard_screen.dart';
+import 'package:astacala_rescue_mobile/cubits/report/report_cubit.dart';
 
 class MapScreen extends StatefulWidget {
   const MapScreen({super.key});
@@ -381,7 +384,15 @@ class _MapScreenState extends State<MapScreen> with TickerProviderStateMixin {
   }
 
   void _addDisasterReport() {
-    Navigator.pushNamed(context, '/report-wizard');
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => BlocProvider(
+          create: (context) => ReportCubit(),
+          child: const ReportWizardScreen(),
+        ),
+      ),
+    );
   }
 
   void _showDisasterDetails(DisasterMarker marker) {

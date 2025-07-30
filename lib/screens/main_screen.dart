@@ -1,6 +1,7 @@
 // package:astacala_rescue_mobile/screens/main_screen.dart
 
 import 'package:astacala_rescue_mobile/cubits/auth/auth_cubit.dart';
+import 'package:astacala_rescue_mobile/cubits/profile/profile_cubit.dart';
 import 'package:astacala_rescue_mobile/cubits/report/report_cubit.dart';
 import 'package:astacala_rescue_mobile/screens/account/account_screen.dart';
 import 'package:astacala_rescue_mobile/screens/home/home_screen.dart';
@@ -16,17 +17,16 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  int _selectedIndex = 1;
+  int _selectedIndex = 0; // Change to 0 since HomeScreen is now the first tab
 
   // Fix: Changed 'static const' to 'final'.
   // This allows the list to hold non-const widgets like our updated HomeScreen.
   final List<Widget> _pages = <Widget>[
-    BlocProvider(
-      create: (context) => ReportCubit(),
-      child: const ReportWizardScreen(),
-    ), // Enhanced wizard-based reporting
     HomeScreen(), // HomeScreen is not const
-    const AccountScreen(), // AccountScreen can be const
+    BlocProvider(
+      create: (context) => ProfileCubit(),
+      child: const AccountScreen(),
+    ), // AccountScreen with ProfileCubit
   ];
 
   void _onItemTapped(int index) {
@@ -36,7 +36,6 @@ class _MainScreenState extends State<MainScreen> {
   }
 
   final List<String> _titles = const <String>[
-    'Pelaporan',
     'Beranda',
     'Akun',
   ];
@@ -44,7 +43,7 @@ class _MainScreenState extends State<MainScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: _selectedIndex == 1
+      appBar: _selectedIndex == 0
           ? null
           : AppBar(
               title: Text(_titles[_selectedIndex]),
@@ -113,11 +112,6 @@ class _MainScreenState extends State<MainScreen> {
         child: BottomNavigationBar(
           items: const <BottomNavigationBarItem>[
             BottomNavigationBarItem(
-              icon: Icon(Icons.description_outlined),
-              activeIcon: Icon(Icons.description),
-              label: 'Pelaporan',
-            ),
-            BottomNavigationBarItem(
               icon: Icon(Icons.home_outlined),
               activeIcon: Icon(Icons.home),
               label: 'Beranda',
@@ -145,12 +139,19 @@ class _MainScreenState extends State<MainScreen> {
           onTap: _onItemTapped,
         ),
       ),
-      floatingActionButton: _selectedIndex == 1
+      floatingActionButton: _selectedIndex == 0
           ? FloatingActionButton.extended(
               onPressed: () {
-                setState(() {
-                  _selectedIndex = 0; // Navigate to report screen
-                });
+                // Navigate to modal report wizard
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => BlocProvider(
+                      create: (context) => ReportCubit(),
+                      child: const ReportWizardScreen(),
+                    ),
+                  ),
+                );
               },
               backgroundColor: const Color(0xFF8B0000),
               foregroundColor: Colors.white,

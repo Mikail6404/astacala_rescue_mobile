@@ -74,6 +74,44 @@ class _RegisterScreenState extends State<RegisterScreen> {
         );
   }
 
+  Future<void> _selectBirthDate(BuildContext context) async {
+    // Ensure we're using the current app's locale context
+    final currentLocale = Localizations.localeOf(context);
+
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now()
+          .subtract(const Duration(days: 365 * 20)), // 20 years ago
+      firstDate: DateTime.now()
+          .subtract(const Duration(days: 365 * 100)), // 100 years ago
+      lastDate: DateTime.now(),
+      locale:
+          currentLocale.languageCode == 'id' ? const Locale('id', 'ID') : null,
+      helpText: 'Pilih Tanggal Lahir',
+      cancelText: 'Batal',
+      confirmText: 'Pilih',
+      builder: (BuildContext context, Widget? child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            dialogTheme: DialogThemeData(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+
+    if (picked != null) {
+      setState(() {
+        _birthDateController.text =
+            "${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}";
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -172,9 +210,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                     // Birth Date Field
                     CustomTextField(
-                      labelText: 'Tanggal Lahir (yyyy-mm-dd)',
+                      labelText: 'Tanggal Lahir',
                       controller: _birthDateController,
                       enabled: !isLoading,
+                      readOnly: true,
+                      onTap: () => _selectBirthDate(context),
+                      suffixIcon: Icons.calendar_today,
+                      onSuffixIconPressed: () => _selectBirthDate(context),
                     ),
                     const SizedBox(height: 16),
 

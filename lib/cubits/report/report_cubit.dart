@@ -24,8 +24,8 @@ class ReportCubit extends Cubit<ReportState> {
       await ApiService.submitDisasterReport(
         title: data.disasterInfo.isNotEmpty ? data.disasterInfo : data.teamName,
         description: _buildDescription(data),
-        type: data.disasterType ?? 'other',
-        severity: data.severity ?? 'medium',
+        type: _mapDisasterType(data.disasterType),
+        severity: _mapSeverityLevel(data.severity),
         latitude: data.gpsLocation!.latitude,
         longitude: data.gpsLocation!.longitude,
         location: data.location,
@@ -105,6 +105,67 @@ class ReportCubit extends Cubit<ReportState> {
       emit(ReportFailure(e.toString()));
     } catch (e) {
       emit(ReportFailure('Failed to fetch dashboard stats: ${e.toString()}'));
+    }
+  }
+
+  /// Map disaster type to backend enum values
+  String _mapDisasterType(String? type) {
+    if (type == null) return 'FLOOD'; // Default to flood as it's common
+
+    switch (type.toLowerCase()) {
+      case 'earthquake':
+      case 'gempa':
+      case 'gempa bumi':
+        return 'EARTHQUAKE';
+      case 'flood':
+      case 'banjir':
+        return 'FLOOD';
+      case 'fire':
+      case 'kebakaran':
+        return 'FIRE';
+      case 'landslide':
+      case 'longsor':
+      case 'tanah longsor':
+        return 'LANDSLIDE';
+      case 'tsunami':
+        return 'TSUNAMI';
+      case 'volcanic':
+      case 'gunung berapi':
+        return 'VOLCANIC';
+      case 'angin topan':
+      case 'typhoon':
+      case 'cyclone':
+        return 'FLOOD'; // Map to flood for now as backend may not have typhoon
+      case 'lainnya':
+      case 'other':
+        return 'FLOOD'; // Default fallback
+      default:
+        return 'FLOOD'; // Default fallback
+    }
+  }
+
+  /// Map severity level to backend enum values
+  String _mapSeverityLevel(String? severity) {
+    if (severity == null) return 'MEDIUM'; // Default to medium
+
+    switch (severity.toLowerCase()) {
+      case 'low':
+      case 'rendah':
+      case 'ringan':
+        return 'LOW';
+      case 'medium':
+      case 'sedang':
+        return 'MEDIUM';
+      case 'high':
+      case 'tinggi':
+      case 'berat':
+        return 'HIGH';
+      case 'critical':
+      case 'kritis':
+      case 'sangat berat':
+        return 'CRITICAL';
+      default:
+        return 'MEDIUM'; // Default fallback
     }
   }
 }

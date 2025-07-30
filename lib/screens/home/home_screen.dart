@@ -27,36 +27,36 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   bool _isLoading = false;
   int _notificationCount = 0;
 
-  // Create mock data to build the UI without a backend
+  // Create mock data to build the UI without external image dependencies
   final List<DisasterReportCardModel> mockReports = [
     DisasterReportCardModel(
+      id: 1,
       title: 'Gempa Bumi Cisompet Kota Garut',
-      imageUrl:
-          'https://images.unsplash.com/photo-1593954842101-26615b3c3634?w=500',
+      imageUrl: '', // Use empty string to trigger fallback
       commentCount: 12,
       weatherCondition: 'Cerah',
       temperature: 27,
     ),
     DisasterReportCardModel(
+      id: 2,
       title: 'Tanggap Bencana Banjir di Bekasi',
-      imageUrl:
-          'https://images.unsplash.com/photo-1567429124266-60a7343a4e9?w=500',
+      imageUrl: '', // Use empty string to trigger fallback
       commentCount: 8,
       weatherCondition: 'Hujan',
       temperature: 24,
     ),
     DisasterReportCardModel(
+      id: 3,
       title: 'Longsor di Daerah Cianjur',
-      imageUrl:
-          'https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=500',
+      imageUrl: '', // Use empty string to trigger fallback
       commentCount: 15,
       weatherCondition: 'Mendung',
       temperature: 22,
     ),
     DisasterReportCardModel(
+      id: 4,
       title: 'Kebakaran Hutan Sukabumi',
-      imageUrl:
-          'https://images.unsplash.com/photo-1574482620888-1ad6bbacfb31?w=500',
+      imageUrl: '', // Use empty string to trigger fallback
       commentCount: 6,
       weatherCondition: 'Cerah',
       temperature: 31,

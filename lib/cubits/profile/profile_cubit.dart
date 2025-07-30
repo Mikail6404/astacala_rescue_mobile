@@ -16,17 +16,10 @@ class ProfileCubit extends Cubit<ProfileState> {
       final response = await ApiService.getUserProfile();
 
       // Extract user data from response
-      final userData = response['user'] ?? response;
+      final userData = response['data'] ?? response;
 
       // Convert API response to UserProfileModel
-      final profile = UserProfileModel(
-        username: userData['email'] ?? '', // Use email as username for now
-        fullName: userData['name'] ?? '',
-        birthDate: userData['birth_date'] ?? '',
-        phone: userData['phone'] ?? '',
-        organization: userData['organization'] ?? '',
-        profileImageUrl: userData['avatar_url'] ?? '',
-      );
+      final profile = UserProfileModel.fromJson(userData);
 
       emit(ProfileLoaded(profile));
     } on ApiException catch (e) {
@@ -41,13 +34,12 @@ class ProfileCubit extends Cubit<ProfileState> {
     try {
       // Call the real API endpoint
       await ApiService.updateUserProfile(
-        name: updatedProfile.fullName,
-        phone: updatedProfile.phone.isNotEmpty ? updatedProfile.phone : null,
-        organization: updatedProfile.organization.isNotEmpty
-            ? updatedProfile.organization
+        name: updatedProfile.name,
+        phone: updatedProfile.phone?.isNotEmpty == true
+            ? updatedProfile.phone
             : null,
-        birthDate: updatedProfile.birthDate.isNotEmpty
-            ? updatedProfile.birthDate
+        organization: updatedProfile.organization?.isNotEmpty == true
+            ? updatedProfile.organization
             : null,
       );
 

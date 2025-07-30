@@ -77,15 +77,14 @@ class _ProfileFormState extends State<_ProfileForm> {
   void initState() {
     super.initState();
     // Initialize form fields with current user profile data
-    _usernameController =
-        TextEditingController(text: widget.userProfile.username);
-    _fullNameController =
-        TextEditingController(text: widget.userProfile.fullName);
+    _usernameController = TextEditingController(text: widget.userProfile.email);
+    _fullNameController = TextEditingController(text: widget.userProfile.name);
     _birthDateController =
-        TextEditingController(text: widget.userProfile.birthDate);
-    _phoneController = TextEditingController(text: widget.userProfile.phone);
+        TextEditingController(text: ''); // Not available in new model
+    _phoneController =
+        TextEditingController(text: widget.userProfile.phone ?? '');
     _organizationController =
-        TextEditingController(text: widget.userProfile.organization);
+        TextEditingController(text: widget.userProfile.organization ?? '');
   }
 
   @override
@@ -100,14 +99,63 @@ class _ProfileFormState extends State<_ProfileForm> {
 
   void _onSave() {
     final updatedProfile = UserProfileModel(
-      username: _usernameController.text,
-      fullName: _fullNameController.text,
-      birthDate: _birthDateController.text,
-      phone: _phoneController.text,
-      organization: _organizationController.text,
-      profileImageUrl: widget.userProfile.profileImageUrl,
+      id: widget.userProfile.id,
+      name: _fullNameController.text,
+      email: widget.userProfile.email, // Keep original email
+      phone: _phoneController.text.isNotEmpty ? _phoneController.text : null,
+      address: widget.userProfile.address, // Keep original address
+      profilePictureUrl: widget.userProfile.profilePictureUrl,
+      role: widget.userProfile.role, // Keep original role
+      organization: _organizationController.text.isNotEmpty
+          ? _organizationController.text
+          : null,
+      emergencyContacts: widget.userProfile.emergencyContacts,
+      joinedAt: widget.userProfile.joinedAt,
+      isActive: widget.userProfile.isActive,
+      lastLogin: widget.userProfile.lastLogin,
     );
     context.read<ProfileCubit>().updateUserProfile(updatedProfile);
+  }
+
+  Future<void> _selectBirthDate(BuildContext context) async {
+    // Ensure we're using the current app's locale context
+    final currentLocale = Localizations.localeOf(context);
+
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: _birthDateController.text.isNotEmpty
+          ? DateTime.tryParse(_birthDateController.text) ??
+              DateTime.now().subtract(const Duration(days: 365 * 20))
+          : DateTime.now()
+              .subtract(const Duration(days: 365 * 20)), // 20 years ago
+      firstDate: DateTime.now()
+          .subtract(const Duration(days: 365 * 100)), // 100 years ago
+      lastDate: DateTime.now(),
+      locale:
+          currentLocale.languageCode == 'id' ? const Locale('id', 'ID') : null,
+      helpText: 'Pilih Tanggal Lahir',
+      cancelText: 'Batal',
+      confirmText: 'Pilih',
+      builder: (BuildContext context, Widget? child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            dialogTheme: DialogThemeData(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+            ),
+          ),
+          child: child!,
+        );
+      },
+    );
+
+    if (picked != null) {
+      setState(() {
+        _birthDateController.text =
+            "${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}";
+      });
+    }
   }
 
   @override
@@ -121,10 +169,10 @@ class _ProfileFormState extends State<_ProfileForm> {
             children: [
               CircleAvatar(
                 radius: 60,
-                backgroundImage: widget.userProfile.profileImageUrl != null
-                    ? NetworkImage(widget.userProfile.profileImageUrl!)
+                backgroundImage: widget.userProfile.profilePictureUrl != null
+                    ? NetworkImage(widget.userProfile.profilePictureUrl!)
                     : null,
-                child: widget.userProfile.profileImageUrl == null
+                child: widget.userProfile.profilePictureUrl == null
                     ? const Icon(Icons.person, size: 60)
                     : null,
               ),
@@ -164,8 +212,14 @@ class _ProfileFormState extends State<_ProfileForm> {
               decoration: const InputDecoration(labelText: 'Nama Lengkap')),
           const SizedBox(height: 16),
           TextFormField(
-              controller: _birthDateController,
-              decoration: const InputDecoration(labelText: 'Tanggal Lahir')),
+            controller: _birthDateController,
+            decoration: const InputDecoration(
+              labelText: 'Tanggal Lahir',
+              suffixIcon: Icon(Icons.calendar_today),
+            ),
+            readOnly: true,
+            onTap: () => _selectBirthDate(context),
+          ),
           const SizedBox(height: 16),
           TextFormField(
               controller: _phoneController,

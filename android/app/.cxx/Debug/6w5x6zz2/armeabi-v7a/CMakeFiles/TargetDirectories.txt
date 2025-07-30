@@ -1,0 +1,2 @@
+D:/astacala_rescue_mobile/astacala_rescue_mobile/android/app/.cxx/Debug/6w5x6zz2/armeabi-v7a/CMakeFiles/edit_cache.dir
+D:/astacala_rescue_mobile/astacala_rescue_mobile/android/app/.cxx/Debug/6w5x6zz2/armeabi-v7a/CMakeFiles/rebuild_cache.dir

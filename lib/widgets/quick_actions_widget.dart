@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:astacala_rescue_mobile/screens/map/map_screen.dart';
+import 'package:astacala_rescue_mobile/screens/report/report_wizard_screen.dart';
+import 'package:astacala_rescue_mobile/cubits/report/report_cubit.dart';
 
 class QuickActionsWidget extends StatelessWidget {
   const QuickActionsWidget({super.key});
@@ -30,7 +33,16 @@ class QuickActionsWidget extends StatelessWidget {
                   subtitle: 'Laporkan kejadian darurat',
                   color: const Color(0xFF8B0000),
                   onTap: () {
-                    Navigator.pushNamed(context, '/report-wizard');
+                    // Navigate to modal report wizard instead of named route
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => BlocProvider(
+                          create: (context) => ReportCubit(),
+                          child: const ReportWizardScreen(),
+                        ),
+                      ),
+                    );
                   },
                 ),
               ),
