@@ -142,14 +142,15 @@ class ForumCubit extends Cubit<ForumState> {
       debugPrint('ForumCubit: State is loading, waiting for completion');
       // Wait for the loading to complete
       await Future.delayed(const Duration(milliseconds: 100));
-      
+
       // Check again after waiting
       if (state is ForumLoading) {
-        debugPrint('ForumCubit: Still loading, proceeding with empty message list');
+        debugPrint(
+            'ForumCubit: Still loading, proceeding with empty message list');
         // Create a temporary loaded state with empty messages to allow posting
         final tempMessages = <ForumMessageModel>[];
         emit(ForumMessagePosting(messages: tempMessages));
-        
+
         try {
           await _forumService.postMessage(
             disasterReportId: disasterReportId,
@@ -169,7 +170,7 @@ class ForumCubit extends Cubit<ForumState> {
         }
       }
     }
-    
+
     if (state is ForumLoaded) {
       final currentState = state as ForumLoaded;
       emit(ForumMessagePosting(messages: currentState.messages));

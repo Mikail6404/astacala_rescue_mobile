@@ -341,7 +341,7 @@ class _ForumScreenState extends State<ForumScreen> {
               final isPosting = state is ForumMessagePosting;
               final isLoading = state is ForumLoading;
               final canSend = !isPosting && !isLoading;
-              
+
               return IconButton(
                 onPressed: canSend ? _postMessage : null,
                 icon: isPosting
