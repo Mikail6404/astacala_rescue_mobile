@@ -47,6 +47,8 @@ dependencies:
   flutter_localizations: # Required for localization
     sdk: flutter
   equatable: ^2.0.5 # For value equality in state classes
+  web_socket_channel: ^3.0.1 # WebSocket client for real-time communication
+  pusher_channels_flutter: ^2.2.1 # Pusher client for Laravel Reverb compatibility
 
 dev_dependencies:
   flutter_test:

@@ -8,6 +8,7 @@ import 'package:astacala_rescue_mobile/services/history_service.dart';
 // Import the new wrapper
 import 'package:astacala_rescue_mobile/screens/auth/auth_wrapper.dart';
 import 'package:astacala_rescue_mobile/screens/history/history_screen.dart';
+import 'package:astacala_rescue_mobile/pages/websocket_test_page.dart';
 import 'package:astacala_rescue_mobile/utils/app_colors.dart';
 import 'package:astacala_rescue_mobile/utils/app_spacing.dart';
 import 'package:astacala_rescue_mobile/utils/app_typography.dart';
@@ -45,6 +46,7 @@ class MyApp extends StatelessWidget {
         home: const AuthWrapper(),
         routes: {
           '/history': (context) => const HistoryScreen(),
+          '/websocket-test': (context) => WebSocketTestPage(),
         },
         // Add localization support
         localizationsDelegates: const [
