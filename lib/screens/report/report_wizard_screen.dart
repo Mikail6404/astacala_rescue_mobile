@@ -12,6 +12,7 @@ import 'package:astacala_rescue_mobile/widgets/micro_interactions.dart';
 import 'package:astacala_rescue_mobile/cubits/report/report_cubit.dart';
 import 'package:astacala_rescue_mobile/cubits/report/report_state.dart';
 import 'package:astacala_rescue_mobile/models/report_data.dart';
+import 'package:astacala_rescue_mobile/utils/file_validation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ReportWizardScreen extends StatefulWidget {
@@ -175,6 +176,15 @@ class _ReportWizardScreenState extends State<ReportWizardScreen>
           FeedbackAnimations.showError(context, 'Mohon ambil minimal 1 foto');
           return false;
         }
+
+        // Validate all selected images
+        final validationResult =
+            FileValidation.validateMultipleFiles(_selectedImages);
+        if (!validationResult.isValid) {
+          FeedbackAnimations.showError(context, validationResult.errorMessage!);
+          return false;
+        }
+
         return true;
       default:
         return true;
@@ -1016,23 +1026,48 @@ class _ReportWizardScreenState extends State<ReportWizardScreen>
         // Multiple selection could be implemented in future versions
         final XFile? image = await picker.pickImage(source: source);
         if (image != null) {
+          final imageFile = File(image.path);
+
+          // Validate the selected image file
+          final validationResult = FileValidation.validateImageFile(imageFile);
+          if (!validationResult.isValid) {
+            if (mounted) {
+              FeedbackAnimations.showError(
+                  context, validationResult.errorMessage!);
+            }
+            return;
+          }
+
           setState(() {
-            _selectedImages.add(File(image.path));
+            _selectedImages.add(imageFile);
           });
           if (mounted) {
-            FeedbackAnimations.showSuccess(
-                context, 'Foto berhasil ditambahkan');
+            FeedbackAnimations.showSuccess(context,
+                'Foto berhasil ditambahkan (${FileValidation.getReadableFileSize(imageFile)})');
           }
         }
       } else {
         // Single image from camera
         final XFile? image = await picker.pickImage(source: source);
         if (image != null) {
+          final imageFile = File(image.path);
+
+          // Validate the captured image file
+          final validationResult = FileValidation.validateImageFile(imageFile);
+          if (!validationResult.isValid) {
+            if (mounted) {
+              FeedbackAnimations.showError(
+                  context, validationResult.errorMessage!);
+            }
+            return;
+          }
+
           setState(() {
-            _selectedImages.add(File(image.path));
+            _selectedImages.add(imageFile);
           });
           if (mounted) {
-            FeedbackAnimations.showSuccess(context, 'Foto berhasil diambil');
+            FeedbackAnimations.showSuccess(context,
+                'Foto berhasil diambil (${FileValidation.getReadableFileSize(imageFile)})');
           }
         }
       }

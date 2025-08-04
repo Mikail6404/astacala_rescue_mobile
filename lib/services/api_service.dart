@@ -501,6 +501,56 @@ class ApiService {
   static Future<Map<String, dynamic>> getUnreadNotificationCount() async {
     return await _get('/notifications/unread-count');
   }
+
+  // --- FORUM METHODS ---
+
+  /// Get forum messages for a disaster report
+  static Future<Map<String, dynamic>> getForumMessages(
+      int disasterReportId) async {
+    return await _get('/disasters/$disasterReportId/forum');
+  }
+
+  /// Post a new forum message
+  static Future<Map<String, dynamic>> postForumMessage({
+    required int disasterReportId,
+    required String message,
+    int? parentMessageId,
+    String messageType = 'text',
+  }) async {
+    final data = {
+      'message': message,
+      'message_type': messageType,
+      if (parentMessageId != null) 'parent_message_id': parentMessageId,
+    };
+    return await _post('/disasters/$disasterReportId/forum', data);
+  }
+
+  /// Update a forum message
+  static Future<Map<String, dynamic>> updateForumMessage({
+    required int disasterReportId,
+    required int messageId,
+    required String message,
+  }) async {
+    final data = {'message': message};
+    return await _put('/disasters/$disasterReportId/forum/$messageId', data);
+  }
+
+  /// Delete a forum message
+  static Future<Map<String, dynamic>> deleteForumMessage({
+    required int disasterReportId,
+    required int messageId,
+  }) async {
+    return await _delete('/disasters/$disasterReportId/forum/$messageId');
+  }
+
+  /// Like a forum message
+  static Future<Map<String, dynamic>> likeForumMessage({
+    required int disasterReportId,
+    required int messageId,
+  }) async {
+    return await _post(
+        '/disasters/$disasterReportId/forum/$messageId/like', {});
+  }
 }
 
 /// Custom exception for API errors
