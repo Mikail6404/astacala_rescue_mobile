@@ -1,0 +1,26 @@
+{
+  "name": "astacala_rescue_mobile",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mikail6404/astacala_rescue_mobile.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Mikail6404/astacala_rescue_mobile/issues"
+  },
+  "homepage": "https://github.com/Mikail6404/astacala_rescue_mobile#readme",
+  "description": "",
+  "devDependencies": {
+    "prettier": "^3.6.2"
+  }
+}

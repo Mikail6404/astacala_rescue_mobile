@@ -375,9 +375,9 @@ class _LoadingAnimationState extends State<LoadingAnimation>
                       child: Container(
                         width: 60,
                         height: 60,
-                        decoration: BoxDecoration(
+                        decoration: const BoxDecoration(
                           shape: BoxShape.circle,
-                          gradient: const LinearGradient(
+                          gradient: LinearGradient(
                             colors: [Color(0xFF8B0000), Colors.red],
                           ),
                         ),

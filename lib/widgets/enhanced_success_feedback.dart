@@ -12,13 +12,13 @@ class EnhancedSuccessDialog extends StatefulWidget {
   final String? continueText;
 
   const EnhancedSuccessDialog({
-    Key? key,
+    super.key,
     required this.successType,
     this.customSuccessInfo,
     this.onDismiss,
     this.onContinue,
     this.continueText,
-  }) : super(key: key);
+  });
 
   @override
   State<EnhancedSuccessDialog> createState() => _EnhancedSuccessDialogState();
@@ -207,12 +207,12 @@ class InlineSuccessBanner extends StatefulWidget {
   final VoidCallback? onDismiss;
 
   const InlineSuccessBanner({
-    Key? key,
+    super.key,
     required this.message,
     this.icon,
     this.duration = const Duration(seconds: 4),
     this.onDismiss,
-  }) : super(key: key);
+  });
 
   @override
   State<InlineSuccessBanner> createState() => _InlineSuccessBannerState();
@@ -461,13 +461,13 @@ class CelebrationWidget extends StatefulWidget {
   final Duration displayDuration;
 
   const CelebrationWidget({
-    Key? key,
+    super.key,
     required this.title,
     required this.subtitle,
     this.icon,
     this.color,
     this.displayDuration = const Duration(seconds: 3),
-  }) : super(key: key);
+  });
 
   @override
   State<CelebrationWidget> createState() => _CelebrationWidgetState();

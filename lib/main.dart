@@ -46,7 +46,7 @@ class MyApp extends StatelessWidget {
         home: const AuthWrapper(),
         routes: {
           '/history': (context) => const HistoryScreen(),
-          '/websocket-test': (context) => WebSocketTestPage(),
+          '/websocket-test': (context) => const WebSocketTestPage(),
         },
         // Add localization support
         localizationsDelegates: const [
@@ -89,7 +89,7 @@ class MyApp extends StatelessWidget {
         titleTextStyle: AppTypography.headlineMedium.copyWith(
           color: AppColors.onSurface,
         ),
-        iconTheme: IconThemeData(
+        iconTheme: const IconThemeData(
           color: AppColors.onSurface,
           size: AppSpacing.iconSizeMedium,
         ),

@@ -214,7 +214,7 @@ class ForumCubit extends Cubit<ForumState> {
       }
     } else {
       debugPrint('ForumCubit: Invalid state for posting: ${state.runtimeType}');
-      emit(ForumError(message: 'Forum belum siap. Silakan coba lagi.'));
+      emit(const ForumError(message: 'Forum belum siap. Silakan coba lagi.'));
     }
   }
 

@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:astacala_rescue_mobile/core/services/websocket_service.dart';
 
 class WebSocketTestPage extends StatefulWidget {
+  const WebSocketTestPage({super.key});
+
   @override
   _WebSocketTestPageState createState() => _WebSocketTestPageState();
 }
 
 class _WebSocketTestPageState extends State<WebSocketTestPage> {
   final WebSocketService _webSocketService = WebSocketService();
-  List<String> _messages = [];
+  final List<String> _messages = [];
   bool _isConnected = false;
 
   @override
@@ -66,13 +68,13 @@ class _WebSocketTestPageState extends State<WebSocketTestPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('WebSocket Test'),
+        title: const Text('WebSocket Test'),
         backgroundColor: Colors.blue,
       ),
       body: Column(
         children: [
           Container(
-            padding: EdgeInsets.all(16),
+            padding: const EdgeInsets.all(16),
             color: _isConnected ? Colors.green[100] : Colors.red[100],
             width: double.infinity,
             child: Text(
@@ -84,7 +86,7 @@ class _WebSocketTestPageState extends State<WebSocketTestPage> {
             ),
           ),
           Padding(
-            padding: EdgeInsets.all(16),
+            padding: const EdgeInsets.all(16),
             child: Text(
               'Connection Info: ${_webSocketService.getConnectionInfo()}',
               style: TextStyle(fontSize: 12, color: Colors.grey[600]),
@@ -92,7 +94,7 @@ class _WebSocketTestPageState extends State<WebSocketTestPage> {
           ),
           Expanded(
             child: _messages.isEmpty
-                ? Center(
+                ? const Center(
                     child: Text(
                       'Waiting for WebSocket events...',
                       style: TextStyle(color: Colors.grey),
@@ -103,13 +105,13 @@ class _WebSocketTestPageState extends State<WebSocketTestPage> {
                     itemBuilder: (context, index) {
                       return Card(
                         margin:
-                            EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                            const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                         child: ListTile(
                           title: Text(_messages[index]),
-                          leading: Icon(Icons.message, color: Colors.blue),
+                          leading: const Icon(Icons.message, color: Colors.blue),
                           subtitle: Text(
                             DateTime.now().toString(),
-                            style: TextStyle(fontSize: 10, color: Colors.grey),
+                            style: const TextStyle(fontSize: 10, color: Colors.grey),
                           ),
                         ),
                       );
@@ -125,8 +127,8 @@ class _WebSocketTestPageState extends State<WebSocketTestPage> {
             _isConnected = _webSocketService.isConnected;
           });
         },
-        child: Icon(Icons.refresh),
         tooltip: 'Refresh Status',
+        child: const Icon(Icons.refresh),
       ),
     );
   }

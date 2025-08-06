@@ -3,6 +3,7 @@
 This directory contains placeholder images used when external image URLs are not available.
 
 ## Files:
+
 - `disaster_placeholder.png` - Used for disaster report thumbnails
 - `user_placeholder.png` - Used for user avatars in forum
 

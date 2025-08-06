@@ -109,7 +109,7 @@ class DisasterCardSkeleton extends StatelessWidget {
             Container(
               height: 200,
               width: double.infinity,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: AppColors.neutral90,
                 borderRadius: BorderRadius.vertical(
                   top: Radius.circular(AppSpacing.radiusXl),
@@ -385,7 +385,7 @@ class _NetworkImageWithLoadingState extends State<NetworkImageWithLoading> {
       width: widget.width,
       height: widget.height,
       color: AppColors.neutral90,
-      child: Column(
+      child: const Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(

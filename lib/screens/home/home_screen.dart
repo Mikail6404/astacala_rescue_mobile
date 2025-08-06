@@ -29,7 +29,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
   // Create mock data to build the UI without external image dependencies
   final List<DisasterReportCardModel> mockReports = [
-    DisasterReportCardModel(
+    const DisasterReportCardModel(
       id: 1,
       title: 'Gempa Bumi Cisompet Kota Garut',
       imageUrl: '', // Use empty string to trigger fallback
@@ -37,7 +37,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       weatherCondition: 'Cerah',
       temperature: 27,
     ),
-    DisasterReportCardModel(
+    const DisasterReportCardModel(
       id: 2,
       title: 'Tanggap Bencana Banjir di Bekasi',
       imageUrl: '', // Use empty string to trigger fallback
@@ -45,7 +45,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       weatherCondition: 'Hujan',
       temperature: 24,
     ),
-    DisasterReportCardModel(
+    const DisasterReportCardModel(
       id: 3,
       title: 'Longsor di Daerah Cianjur',
       imageUrl: '', // Use empty string to trigger fallback
@@ -53,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       weatherCondition: 'Mendung',
       temperature: 22,
     ),
-    DisasterReportCardModel(
+    const DisasterReportCardModel(
       id: 4,
       title: 'Kebakaran Hutan Sukabumi',
       imageUrl: '', // Use empty string to trigger fallback
@@ -153,7 +153,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                             AppColors.primary.withValues(alpha: 0.8),
                           ],
                         ),
-                        borderRadius: BorderRadius.only(
+                        borderRadius: const BorderRadius.only(
                           bottomLeft: Radius.circular(AppSpacing.radiusXxxl),
                           bottomRight: Radius.circular(AppSpacing.radiusXxxl),
                         ),
@@ -175,7 +175,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                       borderRadius: BorderRadius.circular(
                                           AppSpacing.radiusLg),
                                     ),
-                                    child: Icon(
+                                    child: const Icon(
                                       Icons.shield_outlined,
                                       color: AppColors.onPrimary,
                                       size: AppSpacing.iconSizeLarge,
@@ -370,11 +370,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppSpacing.radiusXl),
         boxShadow: [
-          BoxShadow(
+          const BoxShadow(
             color: AppColors.shadowLight,
             spreadRadius: 1,
             blurRadius: 8,
-            offset: const Offset(0, 2),
+            offset: Offset(0, 2),
           ),
         ],
       ),
@@ -384,7 +384,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           hintStyle: AppTypography.bodyMedium.copyWith(
             color: AppColors.onSurfaceVariant,
           ),
-          prefixIcon: Icon(
+          prefixIcon: const Icon(
             Icons.search,
             color: AppColors.onSurfaceVariant,
             size: AppSpacing.iconSizeMedium,
@@ -409,7 +409,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 color: AppColors.primary,
                 borderRadius: BorderRadius.circular(AppSpacing.radiusMd),
               ),
-              child: Icon(
+              child: const Icon(
                 Icons.tune,
                 color: AppColors.onPrimary,
                 size: AppSpacing.iconSizeSmall,
@@ -447,7 +447,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
         ),
         TextButton.icon(
           onPressed: onActionPressed,
-          icon: Icon(
+          icon: const Icon(
             Icons.arrow_forward,
             size: AppSpacing.iconSizeSmall,
           ),

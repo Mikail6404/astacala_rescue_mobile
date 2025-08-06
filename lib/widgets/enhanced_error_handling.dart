@@ -158,7 +158,7 @@ class ErrorSnackBar {
                 color: AppColors.onError.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(AppSpacing.radiusXs),
               ),
-              child: Icon(
+              child: const Icon(
                 Icons.error_outline,
                 color: AppColors.onError,
                 size: AppSpacing.iconSizeSmall,
@@ -210,7 +210,7 @@ class SuccessSnackBar {
                 color: AppColors.onSuccess.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(AppSpacing.radiusXs),
               ),
-              child: Icon(
+              child: const Icon(
                 Icons.check_circle_outline,
                 color: AppColors.onSuccess,
                 size: AppSpacing.iconSizeSmall,
@@ -264,7 +264,7 @@ class WarningDialog {
                   color: AppColors.warningContainer,
                   borderRadius: BorderRadius.circular(AppSpacing.radiusLg),
                 ),
-                child: Icon(
+                child: const Icon(
                   Icons.warning_outlined,
                   color: AppColors.warning,
                   size: AppSpacing.iconSizeMedium,

@@ -4,7 +4,7 @@ import '../../utils/connectivity_helper.dart';
 import '../../services/api_service.dart';
 
 class ConnectivityTestScreen extends StatefulWidget {
-  const ConnectivityTestScreen({Key? key}) : super(key: key);
+  const ConnectivityTestScreen({super.key});
 
   @override
   State<ConnectivityTestScreen> createState() => _ConnectivityTestScreenState();
@@ -99,11 +99,11 @@ class _ConnectivityTestScreenState extends State<ConnectivityTestScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
+                    const Row(
                       children: [
-                        const Icon(Icons.info, color: Colors.blue),
-                        const SizedBox(width: 8),
-                        const Text(
+                        Icon(Icons.info, color: Colors.blue),
+                        SizedBox(width: 8),
+                        Text(
                           'API Configuration',
                           style: TextStyle(
                             fontSize: 18,

@@ -22,7 +22,7 @@ class _MainScreenState extends State<MainScreen> {
   // Fix: Changed 'static const' to 'final'.
   // This allows the list to hold non-const widgets like our updated HomeScreen.
   final List<Widget> _pages = <Widget>[
-    HomeScreen(), // HomeScreen is not const
+    const HomeScreen(), // HomeScreen is not const
     BlocProvider(
       create: (context) => ProfileCubit(),
       child: const AccountScreen(),

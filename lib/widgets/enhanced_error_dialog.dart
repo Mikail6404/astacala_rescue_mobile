@@ -11,12 +11,12 @@ class EnhancedErrorDialog extends StatelessWidget {
   final Map<String, String>? customErrorInfo;
 
   const EnhancedErrorDialog({
-    Key? key,
+    super.key,
     required this.errorType,
     this.onRetry,
     this.onDismiss,
     this.customErrorInfo,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

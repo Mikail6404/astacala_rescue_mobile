@@ -1,4 +1,5 @@
 # AI Agent Multi-Codebase Documentation System V2.0
+
 **Version:** 2.0  
 **Date:** August 3, 2025  
 **Purpose:** Structured documentation system for AI agent context preservation across multi-codebase workspace sessions
@@ -8,9 +9,11 @@
 ## 🎯 **Core Philosophy - Multi-Codebase Edition**
 
 ### **The Multi-Codebase Documentation Principle**
+
 > "Every AI agent interaction must be fully documented in the appropriate codebase context while maintaining cross-project visibility and navigation."
 
 **Why Multi-Codebase Documentation Matters:**
+
 - **Context Isolation**: Each codebase has distinct technical concerns requiring focused documentation
 - **Cross-Platform Integration**: Related features span multiple codebases requiring coordinated documentation
 - **Workspace Complexity**: Three distinct but integrated projects need unified navigation
@@ -40,11 +43,12 @@ Astacala Rescue Workspace/
 AI agents must automatically determine the appropriate documentation location based on:
 
 #### **Rule 1: File Path Analysis**
+
 ```yaml
 Working in: "astacala_rescue_mobile/**"
 → Document in: astacala_rescue_mobile/documentation/
 
-Working in: "astacala_backend/**" 
+Working in: "astacala_backend/**"
 → Document in: astacala_backend/astacala-rescue-api/documentation/
 
 Working in: "astacala_resque-main/**"
@@ -55,6 +59,7 @@ Working across multiple codebases:
 ```
 
 #### **Rule 2: Task Context Analysis**
+
 ```yaml
 Mobile UI/UX, Flutter, Dart:
 → Primary: astacala_rescue_mobile/documentation/
@@ -71,6 +76,7 @@ Cross-Platform Integration, Workspace Strategy:
 ```
 
 #### **Rule 3: Documentation Type Classification**
+
 ```yaml
 Workspace-Level (affects all projects):
 → astacala_rescue_mobile/documentation/11_strategic_planning/
@@ -94,7 +100,7 @@ Academic/Presentation Materials:
 ```
 documentation/
 ├── 01_project_context/          # Project-specific context and requirements
-├── 02_development_logs/         # Chronological development history  
+├── 02_development_logs/         # Chronological development history
 ├── 03_architecture_planning/    # Technical architecture decisions
 ├── 04_implementation_logs/      # Feature implementation documentation
 ├── 05_testing_validation/       # Testing frameworks and results
@@ -126,6 +132,7 @@ astacala_rescue_mobile/documentation/
 ### **Phase 1: Workspace Context Assessment (3 minutes)**
 
 #### **Step 1: Determine Current Working Context**
+
 ```markdown
 1. Analyze file paths in current workspace
 2. Identify primary codebase being worked on
@@ -134,40 +141,50 @@ astacala_rescue_mobile/documentation/
 ```
 
 #### **Step 2: Read Workspace Overview**
+
 ```markdown
 📍 START HERE: astacala_rescue_mobile/documentation/README.md
 ```
+
 **Purpose:** Complete workspace overview and navigation
 **Expected Outcome:** Understand all three codebases and their relationships
 
 #### **Step 3: Read Current Status**
+
 ```markdown
 📍 READ NEXT: astacala_rescue_mobile/documentation/11_strategic_planning/DOCUMENTATION_PROGRESS_REPORT.md
 ```
+
 **Purpose:** Current workspace status and recent decisions
 **Expected Outcome:** Know workspace-wide progress and priorities
 
 ### **Phase 2: Project-Specific Context (Based on Detection)**
 
 #### **For Mobile App Work:**
+
 ```markdown
 📍 Mobile Context: astacala_rescue_mobile/documentation/
+
 - README.md (project navigation)
 - 10_option_a_implementation/ (current features)
 - 03_architecture_planning/ (technical decisions)
 ```
 
 #### **For Backend Work:**
+
 ```markdown
 📍 Backend Context: astacala_backend/astacala-rescue-api/documentation/
+
 - README_API.md (API documentation)
 - COMPREHENSIVE_BACKEND_SYSTEM_MAPPING.md (system architecture)
 - API_TESTING_GUIDE.md (testing procedures)
 ```
 
 #### **For Web App Work:**
+
 ```markdown
 📍 Web Context: astacala_resque-main/astacala_rescue_web/documentation/
+
 - documentation_readme.md (project navigation)
 - 02_architecture_documentation/ (system design)
 - 04_implementation_logs/ (development history)
@@ -176,6 +193,7 @@ astacala_rescue_mobile/documentation/
 ### **Phase 3: Cross-Reference Analysis**
 
 For any work that affects multiple codebases:
+
 ```markdown
 1. Check 90_cross_references/ in primary codebase
 2. Review integration documentation in astacala_rescue_mobile/documentation/12_integration_coordination/
@@ -189,6 +207,7 @@ For any work that affects multiple codebases:
 ### **Every AI Agent Session Must:**
 
 #### **1. Detect and Validate Context**
+
 ```python
 # Pseudo-logic for AI agents
 current_files = analyze_workspace_files()
@@ -204,10 +223,12 @@ else:
 ```
 
 #### **2. Create Session Documentation**
+
 ```markdown
 Location: {primary_docs}/02_development_logs/session_YYYY-MM-DD_brief_description.md
 
 Required Content:
+
 - Session objectives and context
 - Primary codebase worked on
 - Cross-codebase implications
@@ -218,12 +239,15 @@ Required Content:
 ```
 
 #### **3. Update Cross-References**
+
 When work affects multiple codebases:
+
 ```markdown
 Primary Codebase: Full documentation
 Secondary Codebases: 90_cross_references/YYYY-MM-DD_reference_to_primary_work.md
 
 Cross-reference format:
+
 - Link to primary documentation
 - Summary of implications for this codebase
 - Action items specific to this project
@@ -231,10 +255,12 @@ Cross-reference format:
 ```
 
 #### **4. Update Workspace Status**
+
 ```markdown
 Location: astacala_rescue_mobile/documentation/11_strategic_planning/DOCUMENTATION_PROGRESS_REPORT.md
 
 Update with:
+
 - Progress across all affected codebases
 - Strategic decisions affecting workspace
 - Integration coordination status
@@ -248,8 +274,10 @@ Update with:
 ### **Integration Documentation Strategy**
 
 #### **Scenario 1: Feature Spans Multiple Codebases**
+
 ```markdown
 Example: User Authentication System
+
 - Backend: astacala_backend/astacala-rescue-api/documentation/04_implementation_logs/auth_system_backend.md
 - Mobile: astacala_rescue_mobile/documentation/04_implementation_logs/auth_system_mobile.md
 - Web: astacala_resque-main/astacala_rescue_web/documentation/04_implementation_logs/auth_system_web.md
@@ -257,17 +285,21 @@ Example: User Authentication System
 ```
 
 #### **Scenario 2: Cross-Platform Testing**
+
 ```markdown
 Primary: astacala_rescue_mobile/documentation/05_testing_validation/cross_platform_testing.md
-References: 
+References:
+
 - astacala_backend/astacala-rescue-api/documentation/90_cross_references/cross_platform_testing_ref.md
 - astacala_resque-main/astacala_rescue_web/documentation/90_cross_references/cross_platform_testing_ref.md
 ```
 
 #### **Scenario 3: Strategic Architectural Decisions**
+
 ```markdown
 Primary: astacala_rescue_mobile/documentation/11_strategic_planning/architecture_decision_record.md
 Updates Required:
+
 - astacala_backend/astacala-rescue-api/documentation/03_architecture_planning/workspace_alignment.md
 - astacala_resque-main/astacala_rescue_web/documentation/03_architecture_planning/workspace_alignment.md
 ```
@@ -279,24 +311,30 @@ Updates Required:
 ### **Smart Documentation Linking**
 
 #### **Workspace-Level Navigation (Mobile App README.md)**
+
 ```markdown
 # Astacala Rescue Workspace Documentation
 
 ## Project Documentation
+
 - [📱 Mobile App Documentation](./documentation/README.md)
-- [🔧 Backend API Documentation](../astacala_backend/astacala-rescue-api/documentation/README_API.md)  
+- [🔧 Backend API Documentation](../astacala_backend/astacala-rescue-api/documentation/README_API.md)
 - [🌐 Web App Documentation](../astacala_resque-main/astacala_rescue_web/documentation/documentation_readme.md)
 
 ## Integration Documentation
+
 - [🔗 Cross-Platform Integration](./documentation/12_integration_coordination/)
 - [📊 Strategic Planning](./documentation/11_strategic_planning/)
 - [🎓 Academic Presentation](./documentation/09_academic_presentation/)
 ```
 
 #### **Project-Level Cross-References**
+
 Each project's documentation README includes:
+
 ```markdown
 ## Cross-Codebase References
+
 - **Related Backend Work**: [Link to backend documentation]
 - **Related Web Work**: [Link to web documentation]
 - **Integration Status**: [Link to integration coordination]
@@ -314,20 +352,20 @@ def determine_documentation_path():
     """
     AI Agent logic for determining correct documentation location
     """
-    
+
     # Get current working files and directories
     current_context = get_current_workspace_context()
-    
+
     # Path detection rules
     if any("astacala_rescue_mobile" in path for path in current_context):
         return "d:/astacala_rescue_mobile/astacala_rescue_mobile/documentation/"
-    
+
     elif any("astacala_backend" in path for path in current_context):
         return "d:/astacala_rescue_mobile/astacala_backend/astacala-rescue-api/documentation/"
-    
+
     elif any("astacala_resque-main" in path for path in current_context):
         return "d:/astacala_rescue_mobile/astacala_resque-main/astacala_rescue_web/documentation/"
-    
+
     else:
         # Default to workspace root for strategic/cross-cutting concerns
         return "d:/astacala_rescue_mobile/astacala_rescue_mobile/documentation/"
@@ -346,7 +384,7 @@ def create_cross_references(primary_path, affected_codebases):
 Before ending any session:
 
 - [ ] **Context Correctly Detected**: Documentation written to appropriate codebase
-- [ ] **Cross-References Created**: Related work linked across codebases  
+- [ ] **Cross-References Created**: Related work linked across codebases
 - [ ] **Integration Impact Assessed**: Cross-platform implications documented
 - [ ] **Workspace Status Updated**: Strategic planning documents current
 - [ ] **Navigation Links Updated**: README files reflect new documentation
@@ -359,8 +397,10 @@ Before ending any session:
 ### **Health Check System**
 
 #### **Documentation Consistency Validation**
+
 ```markdown
 Regular Checks:
+
 - All three codebases follow standardized structure
 - Cross-references are accurate and up-to-date
 - Integration documentation is synchronized
@@ -369,8 +409,10 @@ Regular Checks:
 ```
 
 #### **Integration Coordination Status**
+
 ```markdown
 Monitor:
+
 - Cross-platform features implementation status
 - API compatibility across mobile/web clients
 - Database synchronization between backend/web
@@ -395,6 +437,7 @@ This multi-codebase documentation system supports academic success by:
 ### **Board Presentation Materials**
 
 Located in: `astacala_rescue_mobile/documentation/09_academic_presentation/`
+
 - Consolidated view of all three codebases for academic evaluation
 - Cross-platform integration achievements
 - Technical architecture spanning all systems
@@ -407,6 +450,7 @@ Located in: `astacala_rescue_mobile/documentation/09_academic_presentation/`
 ### **For Existing AI Agents**
 
 If you encounter documentation in the wrong location:
+
 1. **Assess the content**: Determine which codebase it primarily relates to
 2. **Move to appropriate location**: Use the context detection rules
 3. **Create cross-references**: Link from other affected codebases
@@ -426,4 +470,4 @@ If you encounter documentation in the wrong location:
 
 ---
 
-*Multi-Codebase AI Agent Documentation System V2.0 - Ensuring seamless context-aware documentation across integrated development projects.*
+_Multi-Codebase AI Agent Documentation System V2.0 - Ensuring seamless context-aware documentation across integrated development projects._

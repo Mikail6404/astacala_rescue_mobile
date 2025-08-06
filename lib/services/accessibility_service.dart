@@ -295,7 +295,7 @@ class AccessibilityService {
   // --- KEYBOARD NAVIGATION ---
 
   /// Focus node management for keyboard navigation
-  static Map<String, FocusNode> _focusNodes = {};
+  static final Map<String, FocusNode> _focusNodes = {};
 
   /// Get or create focus node for widget
   static FocusNode getFocusNode(String key) {

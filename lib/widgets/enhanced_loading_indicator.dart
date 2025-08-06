@@ -14,7 +14,7 @@ class EnhancedLoadingIndicator extends StatefulWidget {
   final IconData? customIcon;
 
   const EnhancedLoadingIndicator({
-    Key? key,
+    super.key,
     required this.operation,
     this.customMessage,
     this.showProgress = false,
@@ -22,7 +22,7 @@ class EnhancedLoadingIndicator extends StatefulWidget {
     this.primaryColor,
     this.showIcon = true,
     this.customIcon,
-  }) : super(key: key);
+  });
 
   @override
   State<EnhancedLoadingIndicator> createState() =>
@@ -208,14 +208,14 @@ class EnhancedLoadingOverlay extends StatelessWidget {
   final Color? backgroundColor;
 
   const EnhancedLoadingOverlay({
-    Key? key,
+    super.key,
     required this.operation,
     this.customMessage,
     this.showProgress = false,
     this.progress,
     this.onCancel,
     this.backgroundColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -291,19 +291,19 @@ class InlineLoadingWidget extends StatelessWidget {
   final Color? color;
 
   const InlineLoadingWidget({
-    Key? key,
+    super.key,
     required this.operation,
     this.customMessage,
     this.height = 100,
     this.color,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     final message =
         customMessage ?? UXEnhancementService.getLoadingMessage(operation);
 
-    return Container(
+    return SizedBox(
       height: height,
       child: Center(
         child: Column(

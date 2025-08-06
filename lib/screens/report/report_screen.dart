@@ -212,7 +212,8 @@ class _ReportFormState extends State<ReportForm> {
   // Helper widget for section headers
   Widget _buildSectionHeader(String title) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12.0), // Reduced from 16.0 to 12.0
+      padding: const EdgeInsets.symmetric(
+          vertical: 12.0), // Reduced from 16.0 to 12.0
       child: Text(
         title,
         style: const TextStyle(
@@ -244,7 +245,8 @@ class _ReportFormState extends State<ReportForm> {
           );
         }
       },
-      child: SafeArea( // Add SafeArea
+      child: SafeArea(
+        // Add SafeArea
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(12.0), // Reduced from 16.0 to 12.0
@@ -255,10 +257,12 @@ class _ReportFormState extends State<ReportForm> {
                 children: [
                   const Text(
                     'Pastikan data assessment yang dilaporkan telah akurat!',
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500), // Reduced from 16 to 14
+                    style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500), // Reduced from 16 to 14
                   ),
                   const SizedBox(height: 8), // Add spacing
-                  
+
                   // --- Team Relawan Section ---
                   _buildSectionHeader('Team Relawan'),
                   TextFormField(
@@ -287,7 +291,7 @@ class _ReportFormState extends State<ReportForm> {
                         labelText: 'No Telepon', border: OutlineInputBorder()),
                     keyboardType: TextInputType.phone,
                   ),
-                  
+
                   // --- Disaster Information Section ---
                   _buildSectionHeader('Informasi Data Bencana'),
                   TextFormField(
@@ -304,14 +308,15 @@ class _ReportFormState extends State<ReportForm> {
                         border: OutlineInputBorder()),
                   ),
                   const SizedBox(height: 8), // Reduced from 12 to 8
-                  
+
                   // --- New Image Upload Section ---
                   // Image Preview
                   if (_selectedImage != null)
                     Container(
                       height: 150, // Reduced from 200 to 150
                       width: double.infinity,
-                      margin: const EdgeInsets.only(bottom: 8), // Reduced from 12 to 8
+                      margin: const EdgeInsets.only(
+                          bottom: 8), // Reduced from 12 to 8
                       decoration: BoxDecoration(
                         border: Border.all(color: Colors.grey),
                         borderRadius: BorderRadius.circular(8),
@@ -321,10 +326,12 @@ class _ReportFormState extends State<ReportForm> {
                         ),
                       ),
                     ),
-                  
+
                   // Upload Button
                   Semantics(
-                    label: _selectedImage == null ? 'Unggah foto lokasi bencana' : 'Ganti foto lokasi bencana',
+                    label: _selectedImage == null
+                        ? 'Unggah foto lokasi bencana'
+                        : 'Ganti foto lokasi bencana',
                     button: true,
                     child: OutlinedButton.icon(
                       icon: const Icon(Icons.camera_alt),
@@ -335,7 +342,7 @@ class _ReportFormState extends State<ReportForm> {
                     ),
                   ),
                   const SizedBox(height: 8), // Reduced from 12 to 8
-                  
+
                   // --- New GPS Coordinate Field ---
                   TextFormField(
                     controller: _coordinatesController,
@@ -359,7 +366,7 @@ class _ReportFormState extends State<ReportForm> {
                     ),
                   ),
                   const SizedBox(height: 8), // Reduced from 12 to 8
-                  
+
                   // --- Dropdown for Disaster Condition ---
                   DropdownButtonFormField<String>(
                     value: _selectedCondition,
@@ -383,7 +390,8 @@ class _ReportFormState extends State<ReportForm> {
                   TextFormField(
                     controller: _victimCountController,
                     decoration: const InputDecoration(
-                        labelText: 'Jumlah Korban', border: OutlineInputBorder()),
+                        labelText: 'Jumlah Korban',
+                        border: OutlineInputBorder()),
                     keyboardType: TextInputType.number,
                   ),
                   const SizedBox(height: 8), // Reduced from 12 to 8
@@ -395,7 +403,7 @@ class _ReportFormState extends State<ReportForm> {
                     maxLines: 3, // Reduced from 4 to 3
                   ),
                   const SizedBox(height: 16), // Reduced from 24 to 16
-                  
+
                   // --- Submit Button ---
                   BlocBuilder<ReportCubit, ReportState>(
                     builder: (context, state) {
@@ -410,12 +418,13 @@ class _ReportFormState extends State<ReportForm> {
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFF8B0000),
-                              padding: const EdgeInsets.symmetric(vertical: 14), // Reduced from 16 to 14
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 14), // Reduced from 16 to 14
                             ),
                             onPressed: _submitForm,
                             child: const Text('Simpan Laporan',
-                                style:
-                                    TextStyle(color: Colors.white, fontSize: 16)),
+                                style: TextStyle(
+                                    color: Colors.white, fontSize: 16)),
                           ),
                         ),
                       );

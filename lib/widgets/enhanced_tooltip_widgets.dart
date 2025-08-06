@@ -14,7 +14,7 @@ class EnhancedTooltip extends StatelessWidget {
   final bool showOnTap;
 
   const EnhancedTooltip({
-    Key? key,
+    super.key,
     required this.elementKey,
     required this.child,
     this.customMessage,
@@ -22,7 +22,7 @@ class EnhancedTooltip extends StatelessWidget {
     this.backgroundColor,
     this.textStyle,
     this.showOnTap = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -66,12 +66,12 @@ class HelpIconWithTooltip extends StatelessWidget {
   final Color? color;
 
   const HelpIconWithTooltip({
-    Key? key,
+    super.key,
     required this.elementKey,
     this.customMessage,
     this.size = 20,
     this.color,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +104,7 @@ class EnhancedFormField extends StatelessWidget {
   final Widget? suffixIcon;
 
   const EnhancedFormField({
-    Key? key,
+    super.key,
     required this.label,
     required this.elementKey,
     this.controller,
@@ -117,7 +117,7 @@ class EnhancedFormField extends StatelessWidget {
     this.validator,
     this.prefixIcon,
     this.suffixIcon,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -188,14 +188,14 @@ class GuidedFormSection extends StatefulWidget {
   final bool required;
 
   const GuidedFormSection({
-    Key? key,
+    super.key,
     required this.title,
     required this.description,
     required this.children,
     this.initiallyExpanded = true,
     this.icon,
     this.required = false,
-  }) : super(key: key);
+  });
 
   @override
   State<GuidedFormSection> createState() => _GuidedFormSectionState();
@@ -283,13 +283,13 @@ class FormProgressIndicator extends StatelessWidget {
   final Color? inactiveColor;
 
   const FormProgressIndicator({
-    Key? key,
+    super.key,
     required this.totalSteps,
     required this.currentStep,
     required this.stepTitles,
     this.activeColor,
     this.inactiveColor,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -323,7 +323,7 @@ class FormProgressIndicator extends StatelessWidget {
                       ),
                       child: Center(
                         child: isCompleted
-                            ? Icon(Icons.check, color: Colors.white, size: 16)
+                            ? const Icon(Icons.check, color: Colors.white, size: 16)
                             : Text(
                                 '${index + 1}',
                                 style: TextStyle(
@@ -388,7 +388,7 @@ class ContextualHelpBanner extends StatelessWidget {
   final String? actionText;
 
   const ContextualHelpBanner({
-    Key? key,
+    super.key,
     required this.title,
     required this.message,
     this.icon,
@@ -396,7 +396,7 @@ class ContextualHelpBanner extends StatelessWidget {
     this.onDismiss,
     this.onAction,
     this.actionText,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
