@@ -43,3 +43,8 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Explicitly ignore all Android build outputs and intermediates
+/android/app/build/
+/android/app/build/outputs/
+/android/app/build/intermediates/
