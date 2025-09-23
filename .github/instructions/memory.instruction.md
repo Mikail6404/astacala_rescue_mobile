@@ -171,7 +171,7 @@ When working on any aspect of the Astacala Rescue Project, AI agents MUST refer 
 **Primary References:**
 
 - **`README.md`** - Production-ready system overview, quick start, deployment guide
-- **`API_DOCUMENTATION.md`** - Complete documentation of 98+ endpoints with examples
+- **`API_DOCUMENTATION_UPDATED.md`** - Canonical API documentation of 98+ endpoints with examples (supersedes API_DOCUMENTATION.md)
 - **`BACKEND_DEVELOPMENT_DOCUMENTATION.md`** - Comprehensive backend architecture, database schema, security
 - **`BACKEND_VERIFICATION_VALIDATION_SUMMARY.md`** - Complete audit trail and validation results (August 2, 2025)
 
@@ -243,7 +243,7 @@ When working on any aspect of the Astacala Rescue Project, AI agents MUST refer 
 
 ### **🎯 AI AGENT TASK-SPECIFIC DOCUMENTATION GUIDE**
 
-**When working on BACKEND tasks:** Always start with `astacala_backend/astacala-rescue-api/README.md` and `API_DOCUMENTATION.md`
+**When working on BACKEND tasks:** Always start with `astacala_backend/astacala-rescue-api/README.md` and `documentation/API_DOCUMENTATION_UPDATED.md`
 
 **When working on MOBILE tasks:** Always start with `MOBILE_APP_COMPREHENSIVE_DOCUMENTATION.md`
 

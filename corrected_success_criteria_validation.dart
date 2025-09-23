@@ -1048,8 +1048,8 @@ Future<bool> testArchitectureDocumentation() async {
 
 Future<bool> testApiDocumentation() async {
   try {
-    final backendDocPath =
-        '../astacala_backend/astacala-rescue-api/documentation/API_DOCUMENTATION.md';
+  final backendDocPath =
+    '../astacala_backend/astacala-rescue-api/documentation/API_DOCUMENTATION_UPDATED.md';
     final backendDoc = File(backendDocPath);
 
     if (await backendDoc.exists()) {
@@ -1304,7 +1304,7 @@ Future<bool> checkTechnicalDocumentationDepth() async {
   try {
     final technicalFiles = [
       'documentation/CROSS_PLATFORM_INTEGRATION_VALIDATION_REPORT.md',
-      '../astacala_backend/astacala-rescue-api/documentation/API_DOCUMENTATION.md'
+  '../astacala_backend/astacala-rescue-api/documentation/API_DOCUMENTATION_UPDATED.md'
     ];
 
     int technicalDocs = 0;

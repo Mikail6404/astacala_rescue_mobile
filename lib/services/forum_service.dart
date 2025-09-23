@@ -32,6 +32,38 @@ class ForumService {
     }
   }
 
+  /// Get forum statistics for a report
+  Future<Map<String, dynamic>> getForumStatistics(int disasterReportId) async {
+    try {
+      final response = await ApiService.getForumStatistics(disasterReportId);
+      final data = response['data'];
+      if (data is Map<String, dynamic>) {
+        return data;
+      }
+      // Some endpoints may already return the payload at root
+      return response;
+    } catch (e) {
+      debugPrint('Error in getForumStatistics: $e');
+      rethrow;
+    }
+  }
+
+  /// Mark messages as read
+  Future<void> markMessagesAsRead({
+    required int disasterReportId,
+    required List<int> messageIds,
+  }) async {
+    try {
+      await ApiService.markForumMessagesAsRead(
+        disasterReportId: disasterReportId,
+        messageIds: messageIds,
+      );
+    } catch (e) {
+      debugPrint('Error in markMessagesAsRead: $e');
+      rethrow;
+    }
+  }
+
   /// Post a new message
   Future<ForumMessageModel> postMessage({
     required int disasterReportId,

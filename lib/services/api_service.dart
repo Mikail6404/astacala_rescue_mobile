@@ -550,6 +550,23 @@ class ApiService {
     return await _post(
         '/disasters/$disasterReportId/forum/$messageId/like', {});
   }
+
+  /// Get forum statistics for a disaster report
+  static Future<Map<String, dynamic>> getForumStatistics(
+      int disasterReportId) async {
+    // Legacy-compatible endpoint exposed by backend
+    return await _get('/disasters/$disasterReportId/forum/statistics');
+  }
+
+  /// Mark forum messages as read for a disaster report
+  static Future<Map<String, dynamic>> markForumMessagesAsRead({
+    required int disasterReportId,
+    required List<int> messageIds,
+  }) async {
+    return await _post('/disasters/$disasterReportId/forum/mark-read', {
+      'message_ids': messageIds,
+    });
+  }
 }
 
 /// Custom exception for API errors

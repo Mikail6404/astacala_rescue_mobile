@@ -789,8 +789,8 @@ Future<Map<String, dynamic>> runPerformanceBenchmark() async {
       try {
         final requestStart = DateTime.now();
 
-        final response = await http
-            .get(
+    await http
+      .get(
               Uri.parse('http://127.0.0.1:8000/api/health'),
             )
             .timeout(const Duration(seconds: 3));
@@ -870,8 +870,7 @@ Future<bool> runExistingIntegrationTest() async {
 Future<bool> runValidationSuite() async {
   try {
     // Basic validation of key components
-    int passedTests = 0;
-    int totalTests = 5;
+  int passedTests = 0;
 
     // Test 1: Backend health
     try {
@@ -966,8 +965,8 @@ Future<bool> testArchitectureDocumentation() async {
 
 Future<bool> testApiDocumentation() async {
   try {
-    final backendDocPath =
-        '../astacala_backend/astacala-rescue-api/documentation/API_DOCUMENTATION.md';
+  final backendDocPath =
+    '../astacala_backend/astacala-rescue-api/documentation/API_DOCUMENTATION_UPDATED.md';
     final backendDoc = File(backendDocPath);
 
     if (await backendDoc.exists()) {
@@ -1021,8 +1020,7 @@ Future<bool> testNoBreakingChanges(Map<String, dynamic> metrics) async {
 
     for (String endpoint in criticalEndpoints) {
       try {
-        final response =
-            await http.get(Uri.parse('http://127.0.0.1:8000$endpoint'));
+  await http.get(Uri.parse('http://127.0.0.1:8000$endpoint'));
         // Any response (not network error) indicates endpoint is working
         workingEndpoints++;
       } catch (e) {
@@ -1211,7 +1209,7 @@ Future<bool> checkTechnicalDocumentationDepth() async {
   try {
     final technicalFiles = [
       'documentation/CROSS_PLATFORM_INTEGRATION_VALIDATION_REPORT.md',
-      '../astacala_backend/astacala-rescue-api/documentation/API_DOCUMENTATION.md'
+  '../astacala_backend/astacala-rescue-api/documentation/API_DOCUMENTATION_UPDATED.md'
     ];
 
     int technicalDocs = 0;

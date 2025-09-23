@@ -1,0 +1,99 @@
+ZERO_BYTE_COUNT=0
+DRY_RUN=true (No files deleted)
+ZERO_BYTE_COUNT=0
+DRY_RUN=true (No files deleted)
+ZERO_BYTE_COUNT=0
+DRY_RUN=true (No files deleted)
+ZERO_BYTE_COUNT=0
+DRY_RUN=true (No files deleted)
+ZERO_LENGTH_COUNT=1
+ZERO_CONTENT_COUNT=10
+TARGET_COUNT=11
+-- ZERO_LENGTH_FILES --
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_send_button.dart
+-- ZERO_CONTENT_FILES --
+D:\astacala_rescue_mobile\astacala_rescue_mobile\simple_auth_test.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_auth_check.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_auth_status.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_complete_auth.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_api.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_app.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_e2e.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_with_auth.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_websocket_standalone.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\lib\services\http_client_service.dart
+DRY_RUN=true (No files deleted)
+ZERO_LENGTH_COUNT=1
+ZERO_CONTENT_COUNT=10
+TARGET_COUNT=11
+-- ZERO_LENGTH_FILES --
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_send_button.dart
+-- ZERO_CONTENT_FILES --
+D:\astacala_rescue_mobile\astacala_rescue_mobile\simple_auth_test.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_auth_check.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_auth_status.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_complete_auth.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_api.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_app.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_e2e.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_with_auth.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_websocket_standalone.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\lib\services\http_client_service.dart
+DRY_RUN=true (No files deleted)
+ZERO_LENGTH_COUNT=1
+ZERO_CONTENT_COUNT=10
+TARGET_COUNT=11
+-- ZERO_LENGTH_FILES --
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_send_button.dart
+-- ZERO_CONTENT_FILES --
+D:\astacala_rescue_mobile\astacala_rescue_mobile\simple_auth_test.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_auth_check.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_auth_status.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_complete_auth.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_api.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_app.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_e2e.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_with_auth.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_websocket_standalone.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\lib\services\http_client_service.dart
+DRY_RUN=true (No files deleted)
+ZERO_LENGTH_COUNT=0
+ZERO_CONTENT_COUNT=0
+TARGET_COUNT=0
+DRY_RUN=true (No files deleted)
+ZERO_LENGTH_COUNT=1
+ZERO_CONTENT_COUNT=10
+TARGET_COUNT=11
+-- ZERO_LENGTH_FILES --
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_send_button.dart
+-- ZERO_CONTENT_FILES --
+D:\astacala_rescue_mobile\astacala_rescue_mobile\simple_auth_test.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_auth_check.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_auth_status.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_complete_auth.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_api.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_app.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_e2e.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_forum_with_auth.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\test_websocket_standalone.dart
+D:\astacala_rescue_mobile\astacala_rescue_mobile\lib\services\http_client_service.dart
+DELETED_COUNT=11
+FAILED_DELETE_COUNT=0
+ZERO_LENGTH_COUNT=0
+ZERO_CONTENT_COUNT=0
+TARGET_COUNT=0
+DELETED_COUNT=0
+FAILED_DELETE_COUNT=0
+ZERO_LENGTH_COUNT=0
+ZERO_CONTENT_COUNT=0
+TARGET_COUNT=0
+DELETED_COUNT=0
+FAILED_DELETE_COUNT=0
+ZERO_LENGTH_COUNT=0
+ZERO_CONTENT_COUNT=0
+TARGET_COUNT=0
+DRY_RUN=true (No files deleted)
+ZERO_LENGTH_COUNT=0
+ZERO_CONTENT_COUNT=0
+TARGET_COUNT=0
+DRY_RUN=true (No files deleted)

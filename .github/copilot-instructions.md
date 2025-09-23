@@ -1,200 +1,46 @@
-````instructions
-# AI Agent Copilot Instructions - Astacala Rescue Multi-Platform System
+# GitHub Copilot Repository Instructions — Astacala Rescue Multi-Platform System
 
-## Overview
-You are working with a comprehensive disaster rescue management system consisting of three integrated codebases:
+These repository instructions define general coding practices, preferred technologies, and project requirements that apply to all code-generation tasks for this multi-codebase workspace (Flutter mobile app, Laravel API backend, Laravel web dashboard). Keep them concise, consistent with our manifests, and avoid conflicts with scoped instructions files in `.github/instructions`.
 
-1. **Mobile App** (`astacala_rescue_mobile/`) - Flutter application for field disaster reporting
-2. **Backend API** (`astacala_backend/astacala-rescue-api/`) - Laravel API serving both mobile and web clients
-3. **Web Dashboard** (`astacala_resque-main/astacala_rescue_web/`) - Laravel web interface for admin management
+## Priority guidelines
 
-## Core Architecture
+- Respect versions pinned in manifests (see Technology versions). Do not use features beyond the minimum compatible version.
+- Maintain architectural boundaries: Flutter mobile consumes the Laravel API; the Laravel web dashboard is a separate app that integrates with the same backend using session auth.
+- Prefer consistency with existing patterns in this repo over introducing new frameworks or architectures.
+- Optimize for maintainability, security, performance, and testability as already practiced here.
+- Use this file for general rules; use `.github/instructions/*.instructions.md` for scoped, contextual exemplars per codebase.
 
-### Multi-Codebase Structure
-- **Flutter Mobile**: Real-time disaster reporting with location services, authentication, and forum functionality
-- **Laravel Backend API**: RESTful API with Laravel Sanctum authentication, disaster report management, user management
-- **Laravel Web Dashboard**: Admin interface with session-based authentication, statistics dashboard, report management
+## Technology versions (derived from manifests)
 
-### Flutter Architecture Patterns (Discovered in Codebase)
+Source of truth files are in-repo; adhere to the minimums implied by caret ranges.
 
-#### BLoC State Management Pattern
-```dart
-// main.dart - MultiBlocProvider setup
-MultiBlocProvider(
-  providers: [
-    BlocProvider<AuthCubit>(create: (context) => AuthCubit()),
-    BlocProvider<StatisticsCubit>(create: (context) => StatisticsCubit()),
-    BlocProvider<UserAccountCubit>(create: (context) => UserAccountCubit()),
-  ],
-  child: MaterialApp(...)
-)
-````
+- Flutter/Dart (mobile) — `astacala_rescue_mobile/pubspec.yaml`
+  - Dart SDK: `^3.6.1`
+  - Key runtime deps: flutter_bloc `^9.1.1`, geolocator `^13.0.1`, image_picker `^1.1.2`, flutter_map `^7.0.2`, latlong2 `^0.9.1`, url_launcher `^6.3.1`, http `^1.1.0`, shared_preferences `^2.2.2`, flutter_secure_storage `^9.2.2`, intl `^0.20.2`, web_socket_channel `^3.0.1`, pusher_channels_flutter `^2.2.1`
+  - Test/quality: flutter_test, integration_test, mockito `^5.4.4`, mocktail `^1.0.3`, bloc_test `10.0.0`, build_runner `^2.4.8`, flutter_lints `^6.0.0`, very_good_analysis `^6.0.0`
 
-#### API Service Pattern
+- Laravel API (backend) — `astacala_backend/astacala-rescue-api/composer.json`
+  - PHP `^8.2`, laravel/framework `^11.9`, laravel/sanctum `^4.1`, laravel/reverb `@beta`, phpunit/phpunit `^11.0.1`
 
-```dart
-// lib/services/api_service.dart - Platform-aware base URLs
-static String get baseUrl {
-  if (kIsWeb) return 'http://127.0.0.1:8000/api';
-  else if (Platform.isAndroid) return 'http://10.0.2.2:8000/api';
-  else return 'http://127.0.0.1:8000/api';
-}
+- Laravel Web Dashboard — `astacala_resque-main/astacala_rescue_web/composer.json`
+  - PHP `^8.2`, laravel/framework `^11.31`, laravel/sanctum `^4.1`, phpunit/phpunit `^11.0.1`
 
-// Authentication token management
-static Future<String?> getAuthToken() async {
-  final prefs = await SharedPreferences.getInstance();
-  return prefs.getString(_tokenKey);
-}
-```
+- JS/Tooling — Prettier `^3.6.2`, ESLint `^8.57.1` (where present)
 
-#### Authentication Flow Pattern
+Do not assume additional frameworks or versions not declared above.
 
-```dart
-// lib/cubits/auth/auth_cubit.dart - Laravel Sanctum integration
-Future<void> login(String emailOrUsername, String password) async {
-  emit(AuthLoading());
-  try {
-    final response = await ApiService.login(
-      email: emailOrUsername,
-      password: password,
-    ).timeout(const Duration(seconds: 30));
+## Architecture and boundaries
 
-    // Handle Laravel Sanctum nested response structure
-    if (response['user'] != null ||
-        (response['data'] != null && response['data']['user'] != null)) {
-      emit(AuthSuccess());
-    }
-  } catch (e) {
-    emit(AuthFailure('Login failed: ${e.toString()}'));
-  }
-}
-```
+- Mobile (Flutter): field reporting, auth against Laravel API, location/media/maps, and realtime where needed.
+- Backend API (Laravel 11): REST endpoints, Laravel Sanctum token auth, Reverb/WebSockets for realtime.
+- Web dashboard (Laravel 11): session-based admin auth, service classes calling the backend API.
+- No direct code sharing between mobile and web; only integration via API.
 
-#### Screen Navigation Pattern
+## Development workflow
 
-```dart
-// lib/screens/main_screen.dart - Bottom navigation with BLoC providers
-final List<Widget> _pages = <Widget>[
-  const HomeScreen(),
-  BlocProvider(
-    create: (context) => ProfileCubit(),
-    child: const AccountScreen(),
-  ),
-];
-```
+### Documentation system
 
-### Laravel Backend Patterns (Discovered in Codebase)
-
-#### API Controller Pattern
-
-```php
-// app/Http/Controllers/API/AuthController.php - Sanctum authentication
-public function register(Request $request) {
-    $validator = Validator::make($request->all(), [
-        'name' => 'required|string|max:255',
-        'email' => 'required|string|email|max:255|unique:users',
-        'password' => 'required|string|min:8|confirmed',
-    ]);
-
-    $user = User::create([...]);
-    $token = $user->createToken('astacala-app')->plainTextToken;
-
-    return response()->json([
-        'success' => true,
-        'data' => ['user' => [...], 'token' => $token],
-    ]);
-}
-```
-
-#### Model Pattern with Relationships
-
-```php
-// app/Models/DisasterReport.php - Fillable fields and casts
-protected $fillable = [
-    'title', 'description', 'disaster_type', 'severity_level',
-    'latitude', 'longitude', 'reported_by', 'assigned_to',
-    'metadata', 'incident_timestamp',
-];
-
-protected function casts(): array {
-    return [
-        'metadata' => 'array',
-        'incident_timestamp' => 'datetime',
-    ];
-}
-```
-
-### Laravel Web Dashboard Patterns (Discovered in Codebase)
-
-#### Service-Oriented Architecture
-
-```php
-// app/Http/Controllers/DashboardController.php - Service injection
-public function __construct(GibranDashboardService $dashboardService) {
-    $this->dashboardService = $dashboardService;
-}
-
-public function index() {
-    if (! session()->has('admin_id')) {
-        return redirect('/login')->with('error', 'Silakan login terlebih dahulu.');
-    }
-
-    $statisticsResult = $this->dashboardService->getStatistics();
-    $statistics = $statisticsResult['success'] ? $statisticsResult['data'] : [];
-}
-```
-
-#### API Client Service Pattern
-
-```php
-// app/Services/GibranDashboardService.php - Backend API integration
-public function getStatistics($filters = []) {
-    try {
-        $endpoint = $this->apiClient->getEndpoint('gibran', 'dashboard_statistics');
-        $response = $this->apiClient->authenticatedRequest('GET', $endpoint, $filters);
-        return $response;
-    } catch (Exception $e) {
-        return ['success' => false, 'error' => $e->getMessage()];
-    }
-}
-```
-
-### Data Model Consistency Pattern
-
-#### Flutter Model
-
-```dart
-// lib/models/disaster_report.dart
-class DisasterReport {
-  final int id;
-  final String title;
-  final String description;
-  final String disasterType;
-  final double latitude;
-  final double longitude;
-  final DateTime incidentTimestamp;
-
-  DisasterReport.fromJson(Map<String, dynamic> json) : ...
-}
-```
-
-#### Laravel Model (Backend)
-
-```php
-// app/Models/DisasterReport.php
-protected $fillable = [
-    'title', 'description', 'disaster_type',
-    'latitude', 'longitude', 'incident_timestamp',
-];
-```
-
-## Development Workflow
-
-### Documentation System
-
-All work must be documented using our multi-codebase documentation system. Reference: `astacala_rescue_mobile/documentation/AI_AGENT_DOCUMENTATION_SYSTEM_V2.md`
-
-#### Context Detection for Documentation:
+All work must be documented using our multi-codebase documentation system (see `astacala_rescue_mobile/documentation/AI_AGENT_DOCUMENTATION_SYSTEM_V2.md`). Context detection for where to write docs:
 
 ```
 IF working on files in "astacala_rescue_mobile/**":
@@ -207,131 +53,76 @@ ELSE IF working on files in "astacala_resque-main/**":
     → Document in: astacala_resque-main/astacala_rescue_web/documentation/
 ```
 
-### Ticket System
+### Ticket system
 
-Follow systematic ticket-driven development. Reference: `astacala_resque-main/astacala_rescue_web/documentation/90_reference_materials/TICKET_SYSTEM_STANDARD.md`
+Follow the ticket-driven development standard at `astacala_resque-main/astacala_rescue_web/documentation/90_reference_materials/TICKET_SYSTEM_STANDARD.md`:
 
-1. Create detailed session log in appropriate documentation folder
-2. Define clear success criteria
-3. Implement incrementally with testing
-4. Validate comprehensively before marking complete
+1) Create a detailed session log in the appropriate documentation folder
+2) Define clear success criteria
+3) Implement incrementally with testing
+4) Validate comprehensively before marking complete
 
-## Flutter Development Patterns
+## Code quality standards
 
-### Key Dependencies (from pubspec.yaml)
+- Maintainability: clear naming, match existing layering (Flutter: Cubits/Services/Models; Laravel: Controllers/Services/Models), keep functions cohesive.
+- Performance: reuse existing async patterns and timeouts; do not add caching unless already used for the same concern.
+- Security: follow validation patterns (Laravel request validation; basic client-side checks), handle tokens securely (Sanctum), never log secrets.
+- Testability: keep code injectable/mockable; mirror bloc_test/mocks in Flutter and PHPUnit service/controller testing in Laravel.
 
-```yaml
-dependencies:
-  flutter_bloc: ^9.1.1 # State management
-  geolocator: ^13.0.1 # Location services
-  http: ^1.1.0 # API communication
-  flutter_secure_storage: ^9.2.2 # Secure token storage
-  shared_preferences: ^2.2.2 # Local storage
-```
+## Testing approach
 
-### State Management Flow
+- Flutter: use `flutter_test`, `integration_test`, `bloc_test`. See tests in the mobile root (e.g., auth and cross-platform integration tests).
+- Laravel (backend/web): use PHPUnit aligned with composer. Assert response shapes: `success`, `message`, optional `data` or `errors`.
+- Cross-platform: validate auth and data consistency between mobile and web; use `test_cross_platform_integration.dart`.
+- Laravel (web): Validate E2E with playwright MCP tools.
 
-1. **AuthCubit**: Handles login, logout, registration
-2. **StatisticsCubit**: Manages dashboard statistics
-3. **UserAccountCubit**: User profile management
-4. **ReportCubit**: Disaster report creation/management
+## Technology-specific guidance
 
-### Screen Structure
+### Flutter/Dart (mobile)
 
-- `main_screen.dart`: Bottom navigation with HomeScreen and AccountScreen
-- `auth/`: Login and registration screens
-- `report/`: Disaster report wizard and management
-- `home/`: Dashboard and main interface
-- `account/`: User profile and settings
+- Use Dart features compatible with SDK `^3.6.1` only.
+- State management: follow BLoC/Cubit conventions (e.g., AuthCubit, StatisticsCubit, UserAccountCubit).
+- API calls: centralize through an ApiService-like layer with platform-aware base URLs and token header injection via `shared_preferences` and `flutter_secure_storage`.
+- Networking: use `http` 1.x APIs; set timeouts similar to existing flows.
+- Location/media/maps: use `geolocator`, `image_picker`, `flutter_map` with `latlong2` types.
+- Realtime: use `web_socket_channel` or `pusher_channels_flutter` consistent with backend Reverb.
+- Error handling: propagate meaningful messages consistent with current UI flows and tests.
 
-## Laravel Development Patterns
+### Laravel/PHP (backend API)
 
-### API Response Structure
+- PHP `^8.2`, Laravel `^11.9`.
+- Auth: Laravel Sanctum (`^4.1`) for token creation and validation.
+- Controllers: validate requests, delegate to services, return consistent JSON:
+  - `success: true|false`, `message: string`, optional `data: {...}` or `errors: {...}`
+- Models: define `$fillable` and appropriate `$casts` (arrays, datetimes) where applicable.
+- Realtime: align with Reverb; do not introduce alternative broadcasting systems.
 
-```php
-// Consistent response format across all endpoints
-return response()->json([
-    'success' => true|false,
-    'message' => 'Descriptive message',
-    'data' => [...],            // Optional
-    'errors' => [...],          // Optional for validation errors
-]);
-```
+### Laravel/PHP (web dashboard)
 
-### Authentication Patterns
+- PHP `^8.2`, Laravel `^11.31`.
+- Admin auth: enforce session checks before dashboard access.
+- Services: wrap backend API calls and centralize error handling.
+- Views: keep Blade usage consistent; do not add new frontend frameworks here.
 
-- **Backend API**: Laravel Sanctum with `createToken()`
-- **Web Dashboard**: Session-based with `session()->has('admin_id')`
+### JavaScript/tooling
 
-### Service Layer Pattern
+- Respect Prettier and ESLint configs where present; do not introduce alternative formatters/linters.
 
-- Controllers inject service classes
-- Services handle business logic and API communication
-- Consistent error handling with try-catch blocks
+## Project-specific guidance (do this before generating code)
 
-## Testing Strategy
+1) Inspect the target codebase’s manifest (pubspec/composer.json) in this repo to lock versions
+2) Skim nearby files/tests to mirror naming, structure, and error handling
+3) Keep changes scoped to the relevant app (mobile/backend/web) — no cross-pollination of code
+4) Prefer consistency with existing code over external “best practices” not used here
 
-### Flutter Testing
+## Where to find scoped exemplars
 
-- Run tests using `flutter test`
-- Key test files include authentication, API integration, and UI components
-- Use `test_complete_auth.dart` for authentication validation
+To reduce conflicts and keep this file focused on global guidance, language- and app-specific exemplars live under `.github/instructions/*.instructions.md` with `applyTo` scoping:
 
-### Laravel Testing
+- Mobile (Flutter): `01-mobile-flutter.instructions.md` → `applyTo: "astacala_rescue_mobile/**"`
+- Backend API (Laravel): `02-backend-api.instructions.md` → `applyTo: "astacala_backend/astacala-rescue-api/**"`
+- Web dashboard (Laravel): `03-web-dashboard.instructions.md` → `applyTo: "astacala_resque-main/astacala_rescue_web/**"`
 
-- Backend: `php artisan test` in `astacala_backend/astacala-rescue-api/`
-- Web: `php artisan test` in `astacala_resque-main/astacala_rescue_web/`. Use browser tools (playwright) for end-to-end testing.
-- Comprehensive integration testing available
+These files contain concise code patterns and examples consistent with this repository. Update them as manifests or established patterns evolve.
 
-### Cross-Platform Integration Testing
 
-- Use `test_cross_platform_integration.dart` for mobile-backend validation
-- Validate authentication flow across all three platforms
-- Test data consistency between mobile and web interfaces
-
-## Common Issues & Solutions
-
-### Authentication Issues
-
-- Mobile token storage may fail in test environments - check SharedPreferences availability in ApiService
-- Backend authentication requires proper header formatting with Bearer tokens
-- Web session management uses different patterns than API tokens
-
-### Cross-Platform Data Sync
-
-- Ensure consistent field names between Flutter models and Laravel models
-- Validate API response structures match mobile app expectations (check nested 'data' objects)
-- Handle Laravel Sanctum response format in Flutter auth flow
-
-### Development Environment URLs
-
-- Backend runs on `http://localhost:8000`
-- Mobile uses platform-specific URLs (10.0.2.2 for Android emulator, 127.0.0.1 for iOS)
-- Web dashboard typically runs on `http://localhost:8080`
-
-## Key File References
-
-### Mobile App Architecture Files
-
-- `lib/main.dart` - MultiBlocProvider setup with AuthCubit, StatisticsCubit, UserAccountCubit
-- `lib/services/api_service.dart` - Platform-aware API communication with token management
-- `lib/cubits/auth/auth_cubit.dart` - Authentication state management with Laravel Sanctum integration
-- `lib/models/disaster_report.dart` - Core data models matching Laravel backend structure
-
-### Backend API Architecture Files
-
-- `app/Http/Controllers/Api/AuthController.php` - Sanctum authentication with consistent JSON responses
-- `app/Models/DisasterReport.php` - Eloquent model with fillable fields and JSON casting
-- `routes/api.php` - RESTful API route definitions
-
-### Web Dashboard Architecture Files
-
-- `app/Http/Controllers/DashboardController.php` - Session-based admin authentication
-- `app/Services/GibranDashboardService.php` - Backend API integration service
-- `resources/views/dashboard.blade.php` - Admin interface views
-
-Remember: Always validate changes across all three platforms when modifying shared functionality like authentication or data models. Use the discovered patterns above as templates for consistent implementation.
-
-```
-
-```

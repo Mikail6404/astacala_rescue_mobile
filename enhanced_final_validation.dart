@@ -866,7 +866,7 @@ class EnhancedSuccessCriteriaValidator {
         'documentation/DEPLOYMENT_GUIDE.md',
         'documentation/TROUBLESHOOTING_GUIDE.md',
         'documentation/MAINTENANCE_GUIDE.md',
-        'API_DOCUMENTATION.md',
+  'documentation/API_DOCUMENTATION_UPDATED.md',
         'documentation/TECHNICAL_ARCHITECTURE_COMPLETE.md'
       ];
 

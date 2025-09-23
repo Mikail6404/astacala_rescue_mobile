@@ -354,3 +354,11 @@ This documentation provides a comprehensive knowledge transfer package for the A
 ---
 
 _For questions about this documentation structure or project handoff, refer to the development logs in `2_development_logs/` for historical context._
+
+---
+
+## 🔗 Workspace Navigation (Multi‑Codebase)
+
+- Backend API docs: `../astacala_backend/astacala-rescue-api/documentation/README.md`
+- Web app docs: `../astacala_resque-main/astacala_rescue_web/documentation/documentation_readme.md`
+- Integration coordination: `./12_integration_coordination/`

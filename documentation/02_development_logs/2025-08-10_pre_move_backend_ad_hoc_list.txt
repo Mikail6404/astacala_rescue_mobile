@@ -1,0 +1,16 @@
+check_backend_users.php
+check_mikailadmin.php
+check_users_schema.php
+check_users.php
+comprehensive_functional_test.php
+create_test_admin.php
+create_test_users.php
+diagnose_actual_failures.php
+fix_admin_password.php
+investigate_backend_database.php
+migrate_missing_user_fields.php
+populate_disaster_report_fields.php
+populate_sample_data.php
+populate_user_fields.php
+setup_admin_login.php
+setup_admin_user.php
